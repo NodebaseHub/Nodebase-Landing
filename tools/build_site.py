@@ -182,7 +182,7 @@ def gathering_card(g, lang):
     show = g.get('photo') if g.get('photo_consent') else g.get('fallback_photo')
     img = picture(show, g['photo_alt'][lang], '(max-width:760px) 100vw, 290px') if show else f'<div class="ph" aria-hidden="true">#{g["n"]}</div>'
     d = date.fromisoformat(g['date'])
-    ds = d.strftime('%-d %b %Y') if lang == 'en' else f'{d.year}年{d.month}月{d.day}日'
+    ds = f"{d.day} {d.strftime('%b %Y')}" if lang == 'en' else f'{d.year}年{d.month}月{d.day}日'
     who = g['host'][lang] if g.get('host') else ', '.join(g['attendees'])
     return f'''<li>{img}<span class="mono" style="display:block;margin-top:14px">#{g['n']} · {ds}</span><h3>{e(g['title'][lang])}</h3><p>“{e(g['story'])}”</p><p class="mono" style="margin-top:8px">{e(who)}</p></li>'''
 
