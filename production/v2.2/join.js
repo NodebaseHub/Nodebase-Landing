@@ -7,6 +7,14 @@
   var q = new URLSearchParams(location.search);
   var LIVE = /(^|\.)nodebasehub\.com$/.test(location.hostname);
   var DEBUG = q.get('debug') === '1';
+  // Owner opt-out: open any page with ?notrack=1 once on a device to stop it being counted (?notrack=0 undoes it).
+  var NOTRACK = false;
+  try {
+    var nt = new URLSearchParams(location.search).get('notrack');
+    if (nt === '1') localStorage.setItem('ch_notrack', '1');
+    if (nt === '0') localStorage.removeItem('ch_notrack');
+    NOTRACK = localStorage.getItem('ch_notrack') === '1';
+  } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   var gone = false;
@@ -14,7 +22,7 @@
   var p = { location: 'join_page', page_type: 'join',
             ad_code: q.get('utm_content') || '(none)', utm_campaign: q.get('utm_campaign') || '(none)',
             utm_source: q.get('utm_source') || '(direct)', event_callback: go, event_timeout: 1500 };
-  if (GA && LIVE) {
+  if (GA && LIVE && !NOTRACK) {
     gtag('js', new Date());
     gtag('config', GA, { content_group: 'Join', page_type: 'join' });
     gtag('event', 'whatsapp_join_click', p);
