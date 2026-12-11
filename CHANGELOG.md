@@ -1,5 +1,10 @@
 # Changelog — nodebasehub.com
 
+## v3.0.1 (2026-12-11)
+- Heading font Fraunces -> Newsreader (Fraunces' J dips below the line and read as crooked; Newsreader J sits on the baseline). Self-hosted, Latin subset, 47 KB + 50 KB.
+- Contact page: both columns now start on the same line (EMAIL / SEND A MESSAGE labels), form box sized to the form (720 px desktop, 880 px phone) so nothing is cut off or left blank.
+- Old Fraunces files kept in assets/fonts (unused) until JT OKs removal.
+
 ## 3.0.0-rc.1 — 2026-12-11 (branch redesign/field-notes-v3)
 - GA4 measurement plan (docs/GA4-Measurement-Plan.md): page context on every event, scroll 25/50/75/90, visible time on page, pick/area views, people-vs-location browse mode, all link clicks.
 - /join ad landing page (whatsapp_join_click with ad_code). Owner opt-out: ?notrack=1.

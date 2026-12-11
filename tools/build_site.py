@@ -128,7 +128,7 @@ def layout(lang, path, title, desc, body, page, current=None, jsonld=None, og_im
 <meta property="og:image" content="{ogi}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4EEE3">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{CSS}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={SITE['ga4']}"></script>
 <script defer src="{JS}"></script>
@@ -381,7 +381,7 @@ def contact_page(lang):
             f'<p class="mono">{e(d["email_l"])}</p><p class="big"><a class="link" href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a></p>'
             f'<section class="owners"><h2>{e(d["owners_h"])}</h2><p>{e(d["owners_p"])}</p>'
             f'<a class="btn ghost" href="{e(d["owners_wa"])}" target="_blank" rel="noopener" data-ga="cafe_owner_contact_click">{WA}{e(d["owners_btn"])}</a></section></div>'
-            f'<section class="form" aria-labelledby="form-h"><h2 id="form-h">{e(d["form_h"])}</h2>'
+            f'<section class="form" aria-labelledby="form-h"><p class="mono" id="form-h">{e(d["form_h"])}</p>'
             f'<iframe src="{e(d["form"])}" title="{e(d["form_title"])}" loading="lazy"></iframe></section></div></div>')
     return layout(lang, 'contact/', d['meta_t'], d['meta_d'], body, 'contact')
 
