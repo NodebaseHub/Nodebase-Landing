@@ -29,7 +29,13 @@ def card(c,p,lang):
     else: o.append(f'{I}      <p class="cafe-item-pending">{t["pending"]}</p>')
     tr=(p.get('try') or {}).get(lang)
     if tr: o.append(f'{I}      <p class="cafe-item-try">{e(tr)}</p>')
-    if p.get('maps_url'):
+    if p.get('branches'):  # optional: one café, several locations -> one link per location
+        for b in p['branches']:
+            o.append(f'{I}      <a href="{a(b["maps_url"])}" target="_blank" class="cafe-item-directions" style="margin-right:16px;"')
+            o.append(f"{I}        onclick=\"event.stopPropagation(); trackDirectionsClick('{js(b['id'])}','{js(c['id'])}',event)\">")
+            o.append(f'{I}        {e(b["label"][lang])} →')
+            o.append(f'{I}      </a>')
+    elif p.get('maps_url'):
         o.append(f'{I}      <a href="{a(p["maps_url"])}" target="_blank" class="cafe-item-directions"')
         o.append(f"{I}        onclick=\"event.stopPropagation(); trackDirectionsClick('{js(p.get('directions_id') or p['id'])}','{js(c['id'])}',event)\">")
         o.append(f'{I}        {t["dir"]}')
