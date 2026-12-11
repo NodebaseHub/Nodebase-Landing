@@ -1,5 +1,5 @@
 {
-  "_about": "Single source of truth for curator cards on cafe-hoppers.html and cafe-hoppers-zh.html. Edit here; pages are generated from this file.",
+  "_about": "Single source of truth for curators and their café picks (schema v2). Edit here, then run python3 tools/build_site.py. Quotes are verbatim and stay in English on both languages. consent_named=true for curators published before v2 (status quo); record new ones in the Consent Register.",
   "curators": [
     {
       "id": "David",
@@ -30,7 +30,12 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/nkqzSJjTDHiq1iXuq"
+          "maps_url": "https://share.google/nkqzSJjTDHiq1iXuq",
+          "slug": "two-and-a-half-street",
+          "districts": [
+            "Sai Ying Pun"
+          ],
+          "added": null
         },
         {
           "id": "Café Lavande",
@@ -48,7 +53,10 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/6bMD2GBnbx5Qn1BzI"
+          "maps_url": "https://share.google/6bMD2GBnbx5Qn1BzI",
+          "slug": "cafe-lavande",
+          "districts": [],
+          "added": null
         },
         {
           "id": "Halfway Coffee Sheung Wan",
@@ -65,8 +73,16 @@
           },
           "status": "pending_quote",
           "photo": "assets/images/halfway-coffee-sheungwan.jpg",
-          "photo_alt": "Halfway Coffee, Sheung Wan",
-          "maps_url": "https://maps.app.goo.gl/QKvfgJhpCrBdJjc46"
+          "photo_alt": {
+            "en": "Halfway Coffee, Sheung Wan",
+            "zh": "Halfway Coffee，上環"
+          },
+          "maps_url": "https://maps.app.goo.gl/QKvfgJhpCrBdJjc46",
+          "slug": "halfway-coffee-sheung-wan",
+          "districts": [
+            "Sheung Wan"
+          ],
+          "added": null
         },
         {
           "id": "Halfway Coffee Mid-Levels",
@@ -83,16 +99,24 @@
           },
           "status": "live",
           "photo": "assets/images/halfway-coffee-midlevels.jpg",
-          "photo_alt": "Halfway Coffee, Mid-Levels",
-          "maps_url": "https://share.google/JVpPm6sso52pSCiz7"
+          "photo_alt": {
+            "en": "Halfway Coffee, Mid-Levels",
+            "zh": "Halfway Coffee，半山"
+          },
+          "maps_url": "https://share.google/JVpPm6sso52pSCiz7",
+          "slug": "halfway-coffee-mid-levels",
+          "districts": [
+            "Mid-Levels"
+          ],
+          "added": null
         },
         {
           "id": "Casa Iberica",
           "directions_id": "Casa Iberica",
           "name": "Casa Iberica",
           "location": {
-            "en": null,
-            "zh": null
+            "en": "Sheung Wan",
+            "zh": "上環"
           },
           "quote": "\"Finally got round to trying the coffee and it is good. The tasting ladder is fantastic as well.\"",
           "try": {
@@ -102,9 +126,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://maps.app.goo.gl/ue4jp6qJzhNcwNkc6?g_st=ac"
+          "maps_url": "https://maps.app.goo.gl/ue4jp6qJzhNcwNkc6?g_st=ac",
+          "slug": "casa-iberica",
+          "districts": [
+            "Sheung Wan"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "david",
+      "order": 1,
+      "consent_named": true
     },
     {
       "id": "Clarence",
@@ -135,7 +167,12 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/cfRW4tBXXd4j64vGP"
+          "maps_url": "https://share.google/cfRW4tBXXd4j64vGP",
+          "slug": "oma-specialty-coffee",
+          "districts": [
+            "Tai Hang"
+          ],
+          "added": null
         },
         {
           "id": "Whiskers & Paws",
@@ -153,9 +190,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/5hUZCo9h78NlOc4xB"
+          "maps_url": "https://share.google/5hUZCo9h78NlOc4xB",
+          "slug": "whiskers-and-paws",
+          "districts": [
+            "Ap Lei Chau"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "clarence",
+      "order": 2,
+      "consent_named": true
     },
     {
       "id": "Angie",
@@ -186,9 +231,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/h5dXLJFSip98Gj9uq"
+          "maps_url": "https://share.google/h5dXLJFSip98Gj9uq",
+          "slug": "rhino-kitchen",
+          "districts": [
+            "Sai Wan Ho"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "angie",
+      "order": 3,
+      "consent_named": true
     },
     {
       "id": "Dave",
@@ -218,10 +271,21 @@
           },
           "status": "live",
           "photo": "assets/images/dave-at-laybackmatters.jpg",
-          "photo_alt": "Layback Matters, Sham Shui Po",
-          "maps_url": "https://share.google/3BfAyepbwvwDDV1iA"
+          "photo_alt": {
+            "en": "Layback Matters, Sham Shui Po",
+            "zh": "Layback Matters，深水埗"
+          },
+          "maps_url": "https://share.google/3BfAyepbwvwDDV1iA",
+          "slug": "layback-matters",
+          "districts": [
+            "Sham Shui Po"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "dave",
+      "order": 4,
+      "consent_named": true
     },
     {
       "id": "Michael",
@@ -252,9 +316,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://maps.app.goo.gl/GtfwgcfWUtbozhd97"
+          "maps_url": "https://maps.app.goo.gl/GtfwgcfWUtbozhd97",
+          "slug": "milligram-coffee",
+          "districts": [
+            "Central"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "michael",
+      "order": 5,
+      "consent_named": true
     },
     {
       "id": "Sharon",
@@ -274,8 +346,8 @@
           "directions_id": "Joymore",
           "name": "Joymore",
           "location": {
-            "en": "King Kwong St",
-            "zh": "英皇道"
+            "en": "King Kwong St, Happy Valley",
+            "zh": "跑馬地景光街"
           },
           "quote": "\"Steamed buns with various fillings, chef painted the exterior, extremely friendly. Visited on opening day.\"",
           "try": {
@@ -284,8 +356,16 @@
           },
           "status": "live",
           "photo": "assets/images/joymore.jpg",
-          "photo_alt": "Joymore, King Kwong St",
-          "maps_url": "https://share.google/zGKjjweeaWh6yZTy7"
+          "photo_alt": {
+            "en": "Joymore, King Kwong St",
+            "zh": "Joymore，跑馬地景光街"
+          },
+          "maps_url": "https://share.google/zGKjjweeaWh6yZTy7",
+          "slug": "joymore",
+          "districts": [
+            "Happy Valley"
+          ],
+          "added": null
         },
         {
           "id": "HFT Life",
@@ -303,9 +383,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/3zCoPkusuInICUSGI"
+          "maps_url": "https://share.google/3zCoPkusuInICUSGI",
+          "slug": "hft-life",
+          "districts": [
+            "Happy Valley"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "sharon",
+      "order": 6,
+      "consent_named": true
     },
     {
       "id": "Adrian",
@@ -336,9 +424,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/YodkopCWftkj2Y1mj"
+          "maps_url": "https://share.google/YodkopCWftkj2Y1mj",
+          "slug": "the-station-cafe",
+          "districts": [
+            "Sheung Wan"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "adrian-station",
+      "order": 7,
+      "consent_named": true
     },
     {
       "id": "JT",
@@ -367,9 +463,17 @@
             "zh": "試試：單一產地手沖品嚐"
           },
           "status": "live",
-          "photo": "assets/images/ACT-front.jpg",
-          "photo_alt": "Africa Coffee & Tea, Wong Chuk Hang",
-          "maps_url": "https://share.google/y2Nffy23FapCla23R"
+          "photo": "assets/images/ACT-pourover.jpg",
+          "photo_alt": {
+            "en": "Africa Coffee & Tea, Wong Chuk Hang",
+            "zh": "Africa Coffee & Tea，黃竹坑"
+          },
+          "maps_url": "https://share.google/y2Nffy23FapCla23R",
+          "slug": "africa-coffee-and-tea",
+          "districts": [
+            "Wong Chuk Hang"
+          ],
+          "added": null
         },
         {
           "id": "Soul Coffee & Matcha by IDFC",
@@ -387,7 +491,12 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/aa5WcfxbJSOuln8KO"
+          "maps_url": "https://share.google/aa5WcfxbJSOuln8KO",
+          "slug": "soul-coffee-and-matcha-by-idfc",
+          "districts": [
+            "Central"
+          ],
+          "added": null
         },
         {
           "id": "Ninetys Coffee & Roastery",
@@ -405,7 +514,12 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/kQYjNzO6AE1DNcVEk"
+          "maps_url": "https://share.google/kQYjNzO6AE1DNcVEk",
+          "slug": "ninetys-coffee-and-roastery",
+          "districts": [
+            "Central"
+          ],
+          "added": null
         },
         {
           "id": "Liffee Coffee",
@@ -422,8 +536,16 @@
           },
           "status": "live",
           "photo": "assets/images/liffee-steak-coffee.jpg",
-          "photo_alt": "Liffee Coffee, Wanchai",
-          "maps_url": "https://share.google/Q0WXTS4MiaovGcIiM"
+          "photo_alt": {
+            "en": "Liffee Coffee, Wanchai",
+            "zh": "Liffee Coffee，灣仔"
+          },
+          "maps_url": "https://share.google/Q0WXTS4MiaovGcIiM",
+          "slug": "liffee-coffee",
+          "districts": [
+            "Wanchai"
+          ],
+          "added": null
         },
         {
           "id": "Frenchies Bakery & Coffee",
@@ -440,10 +562,67 @@
           },
           "status": "live",
           "photo": "assets/images/frenchiescafe.jpg",
-          "photo_alt": "Frenchies Bakery & Coffee, Central",
-          "maps_url": "https://share.google/VhWjsEd4V6jhTwG9W"
+          "photo_alt": {
+            "en": "Frenchies Bakery & Coffee, Central",
+            "zh": "Frenchies Bakery & Coffee，中環"
+          },
+          "maps_url": "https://share.google/VhWjsEd4V6jhTwG9W",
+          "slug": "frenchies-bakery-and-coffee",
+          "districts": [
+            "Central"
+          ],
+          "added": null
+        },
+        {
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "name": "Merci Mon Cher",
+          "slug": "merci-mon-cher",
+          "location": {
+            "en": "Causeway Bay",
+            "zh": "銅鑼灣"
+          },
+          "districts": [
+            "Causeway Bay"
+          ],
+          "quote": "\"Japanese pastry shop — they do a cappuccino + beef and cheese toastie set for just $50 HKD. Bargain! … Not going to blow your mind, but it's solid, honest coffee.\"",
+          "try": {
+            "en": "Try: Cappuccino + beef and cheese toastie set",
+            "zh": "試試：Cappuccino + 牛肉芝士多士套餐"
+          },
+          "maps_url": "https://share.google/tKRv9xzvFq4tmxjOl",
+          "added": "2026-07-18",
+          "id": "Merci Mon Cher",
+          "directions_id": "Merci Mon Cher"
+        },
+        {
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "name": "FN Roastery",
+          "slug": "fn-roastery",
+          "location": {
+            "en": "Happy Valley",
+            "zh": "跑馬地"
+          },
+          "districts": [
+            "Happy Valley"
+          ],
+          "quote": "\"Thoroughly enjoyed their coffee, cosy seating inside — clean and presentable. Good food and even have their own indoor plant growing system going on.\"",
+          "try": {
+            "en": null,
+            "zh": null
+          },
+          "maps_url": "https://share.google/yze4t0rw1b72Yo8ti",
+          "added": "2026-07-26",
+          "id": "FN Roastery",
+          "directions_id": "FN Roastery"
         }
-      ]
+      ],
+      "slug": "jt",
+      "order": 8,
+      "consent_named": true
     },
     {
       "id": "Gourab",
@@ -474,9 +653,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://maps.app.goo.gl/b46dQfV97nn3AoSs7"
+          "maps_url": "https://maps.app.goo.gl/b46dQfV97nn3AoSs7",
+          "slug": "urban-coffee-roasters",
+          "districts": [
+            "Central"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "gourab",
+      "order": 9,
+      "consent_named": true
     },
     {
       "id": "Emma",
@@ -507,7 +694,12 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/U7ap8m4E7DGn59BWc"
+          "maps_url": "https://share.google/U7ap8m4E7DGn59BWc",
+          "slug": "the-hunt",
+          "districts": [
+            "Kwun Tong"
+          ],
+          "added": null
         },
         {
           "id": "H.Coffee & Shop",
@@ -524,10 +716,21 @@
           },
           "status": "live",
           "photo": "assets/images/cafe-h-coffee.jpeg",
-          "photo_alt": "Inside H.Coffee & Shop, Wanchai",
-          "maps_url": "https://maps.app.goo.gl/7a6Tk8ff56rq16sDA"
+          "photo_alt": {
+            "en": "Inside H.Coffee & Shop, Wanchai",
+            "zh": "H.Coffee & Shop — The Corner，灣仔"
+          },
+          "maps_url": "https://maps.app.goo.gl/7a6Tk8ff56rq16sDA",
+          "slug": "h-coffee-and-shop-the-corner",
+          "districts": [
+            "Wanchai"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "emma",
+      "order": 10,
+      "consent_named": true
     },
     {
       "id": "Jason",
@@ -558,7 +761,12 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://maps.app.goo.gl/oZdvQSGNe1KLU68Y9"
+          "maps_url": "https://maps.app.goo.gl/oZdvQSGNe1KLU68Y9",
+          "slug": "coco-espresso",
+          "districts": [
+            "Wanchai"
+          ],
+          "added": null
         },
         {
           "id": "窮撚啡 KLF Coffee",
@@ -576,9 +784,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://maps.app.goo.gl/4eBTwj1FqKfVJtRR6"
+          "maps_url": "https://maps.app.goo.gl/4eBTwj1FqKfVJtRR6",
+          "slug": "klf-coffee",
+          "districts": [
+            "Wanchai"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "jason",
+      "order": 11,
+      "consent_named": true
     },
     {
       "id": "Nanette",
@@ -609,9 +825,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://maps.app.goo.gl/WrYNJxq2PNHH7q967"
+          "maps_url": "https://maps.app.goo.gl/WrYNJxq2PNHH7q967",
+          "slug": "en-coffee",
+          "districts": [
+            "Central"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "nanette",
+      "order": 12,
+      "consent_named": true
     },
     {
       "id": "Mel",
@@ -642,9 +866,17 @@
           "status": "live",
           "photo": null,
           "photo_alt": null,
-          "maps_url": "https://share.google/lqYCX43VlZLHxAySC"
+          "maps_url": "https://share.google/lqYCX43VlZLHxAySC",
+          "slug": "fineprint",
+          "districts": [
+            "Happy Valley"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "mel",
+      "order": 13,
+      "consent_named": true
     },
     {
       "id": "Min",
@@ -674,10 +906,21 @@
           },
           "status": "live",
           "photo": "assets/images/sonnecad-pour.png",
-          "photo_alt": "SonneCAD Coffee, Tai Hang",
-          "maps_url": "https://maps.app.goo.gl/3ujc5mtPWeUZeBoB7"
+          "photo_alt": {
+            "en": "SonneCAD Coffee, Tai Hang",
+            "zh": "SonneCAD Coffee，大坑"
+          },
+          "maps_url": "https://maps.app.goo.gl/3ujc5mtPWeUZeBoB7",
+          "slug": "sonnecad-coffee",
+          "districts": [
+            "Tai Hang"
+          ],
+          "added": null
         }
-      ]
+      ],
+      "slug": "min",
+      "order": 14,
+      "consent_named": true
     },
     {
       "id": "Yin",
@@ -707,10 +950,21 @@
           },
           "status": "live",
           "photo": "assets/images/MoonaryIMG-20260708-WA0039.jpg",
-          "photo_alt": "Moonary Coffee, Central",
-          "maps_url": "https://share.google/nxvs313yrG4uEbkto"
+          "photo_alt": {
+            "en": "Moonary Coffee, Central",
+            "zh": "Moonary Coffee，中環"
+          },
+          "maps_url": "https://share.google/nxvs313yrG4uEbkto",
+          "slug": "moonary-coffee",
+          "districts": [
+            "Central"
+          ],
+          "added": "2026-07-08"
         }
-      ]
+      ],
+      "slug": "yin",
+      "order": 15,
+      "consent_named": true
     },
     {
       "id": "Jamie",
@@ -740,16 +994,24 @@
           },
           "status": "live",
           "photo": "assets/images/Dozy-Jamie.jpeg",
-          "photo_alt": "Dozy, Sham Shui Po",
-          "maps_url": "https://share.google/gzpJjLrx2YDe8IctX"
+          "photo_alt": {
+            "en": "Dozy, Sham Shui Po",
+            "zh": "Dozy，深水埗"
+          },
+          "maps_url": "https://share.google/gzpJjLrx2YDe8IctX",
+          "slug": "dozy",
+          "districts": [
+            "Sham Shui Po"
+          ],
+          "added": "2026-06-26"
         },
         {
           "id": "Kactus Koffee",
           "directions_id": "Kactus Koffee",
           "name": "Kactus Koffee",
           "location": {
-            "en": null,
-            "zh": null
+            "en": "Sheung Wan",
+            "zh": "上環"
           },
           "quote": "\"Their cloud coffee is even more heavenly than their Matcha one.\"",
           "try": {
@@ -758,8 +1020,16 @@
           },
           "status": "live",
           "photo": "assets/images/KactusCoffee.jpg",
-          "photo_alt": "Kactus Koffee",
-          "maps_url": "https://share.google/HElssQ9aFNJGYMT26"
+          "photo_alt": {
+            "en": "Kactus Koffee",
+            "zh": "Kactus Koffee，上環"
+          },
+          "maps_url": "https://share.google/HElssQ9aFNJGYMT26",
+          "slug": "kactus-koffee",
+          "districts": [
+            "Sheung Wan"
+          ],
+          "added": "2026-06-26"
         },
         {
           "id": "AMO AGO",
@@ -776,10 +1046,21 @@
           },
           "status": "live",
           "photo": "assets/images/amo-ago.jpg",
-          "photo_alt": "Pastry at AMO AGO, Central",
-          "maps_url": "https://share.google/S1OULpViNz6bYeLDi"
+          "photo_alt": {
+            "en": "Pastry at AMO AGO, Central",
+            "zh": "AMO AGO，中環"
+          },
+          "maps_url": "https://share.google/S1OULpViNz6bYeLDi",
+          "slug": "amo-ago",
+          "districts": [
+            "Central"
+          ],
+          "added": "2026-10-03"
         }
-      ]
+      ],
+      "slug": "jamie",
+      "order": 16,
+      "consent_named": true
     },
     {
       "id": "Job",
@@ -809,10 +1090,19 @@
           },
           "status": "live",
           "photo": "assets/images/NookCoffee-Job.png",
-          "photo_alt": "Nook Coffee",
-          "maps_url": "https://share.google/A0ALsZVI3SU7hVucI"
+          "photo_alt": {
+            "en": "Nook Coffee",
+            "zh": "Nook Coffee，香港"
+          },
+          "maps_url": "https://share.google/A0ALsZVI3SU7hVucI",
+          "slug": "nook-coffee",
+          "districts": [],
+          "added": "2026-06-26"
         }
-      ]
+      ],
+      "slug": "job",
+      "order": 17,
+      "consent_named": true
     },
     {
       "id": "Adrian (Kowloon)",
@@ -842,10 +1132,19 @@
           },
           "status": "live",
           "photo": "assets/images/Triooo-adrian.png",
-          "photo_alt": "Trioo Coffee",
-          "maps_url": "https://share.google/SFpf3sKuhvPbADSbD"
+          "photo_alt": {
+            "en": "Trioo Coffee",
+            "zh": "Trioo Coffee，香港"
+          },
+          "maps_url": "https://share.google/SFpf3sKuhvPbADSbD",
+          "slug": "trioo-coffee",
+          "districts": [],
+          "added": null
         }
-      ]
+      ],
+      "slug": "adrian-kowloon",
+      "order": 18,
+      "consent_named": true
     },
     {
       "id": "Ariel",
@@ -894,7 +1193,13 @@
               },
               "maps_url": "https://share.google/9D4yG80sglF3L7Xq5"
             }
-          ]
+          ],
+          "slug": "free-d-coffee",
+          "districts": [
+            "Sheung Wan",
+            "Kwun Tong"
+          ],
+          "added": "2026-07-18"
         },
         {
           "id": "Winston Coffee",
@@ -930,9 +1235,61 @@
               },
               "maps_url": "https://share.google/yCIYDF9dGml9QGPZa"
             }
-          ]
+          ],
+          "slug": "winston-coffee",
+          "districts": [
+            "Sai Ying Pun",
+            "Tai Hang"
+          ],
+          "added": "2026-07-18"
+        }
+      ],
+      "slug": "ariel",
+      "order": 19,
+      "consent_named": true
+    },
+    {
+      "id": "Boris",
+      "name": "Boris",
+      "initial": "B",
+      "slug": "boris",
+      "order": 20,
+      "consent_named": true,
+      "descriptor": {
+        "en": "Sheung Wan regular. Knows where the coffee keeps flowing.",
+        "zh": "上環常客。知道哪裡的咖啡源源不絕。"
+      },
+      "descriptor_status": "draft - awaiting JT",
+      "territory": {
+        "en": "Sheung Wan",
+        "zh": "上環"
+      },
+      "picks": [
+        {
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "name": "Mato Coffee & Wine",
+          "slug": "mato-coffee-and-wine",
+          "location": {
+            "en": "Sheung Wan",
+            "zh": "上環"
+          },
+          "districts": [
+            "Sheung Wan"
+          ],
+          "quote": "\"Sheung wan, free flow 1 hour coffee buffet\"",
+          "try": {
+            "en": "Try: 1-hour free-flow coffee",
+            "zh": "試試：一小時咖啡任飲"
+          },
+          "maps_url": "https://www.google.com/maps/search/?api=1&query=Mato+Coffee+%26+Wine+173+Des+Voeux+Road+Central",
+          "added": null,
+          "id": "Mato Coffee & Wine",
+          "directions_id": "Mato Coffee & Wine"
         }
       ]
     }
-  ]
+  ],
+  "_schema_version": 2
 }
