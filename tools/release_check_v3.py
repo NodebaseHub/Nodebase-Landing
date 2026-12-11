@@ -10,7 +10,8 @@ WEB = os.path.join(ROOT, 'production', 'v3')
 GA4 = 'G-WK983SLBZX'
 EVENTS = ['cafe_card_click', 'get_directions_click', 'curator_profile_click', 'discovery_directions_click',
           'whatsapp_join_click', 'scroll_depth_90', 'map_loaded']          # v2.2 names, must survive
-EXTRA = ['language_switch', 'gathering_view']                              # additive in v3
+EXTRA = ['language_switch', 'gathering_view', 'scroll_depth', 'time_on_page', 'pick_view', 'area_view', 'area_jump_click',
+         'browse_mode_start', 'nav_click', 'internal_link_click', 'cafe_owner_contact_click']   # v3 additions, see docs/GA4-Measurement-Plan.md                              # additive in v3
 OLD_URLS = ['index-zh', 'cafe-hoppers', 'cafe-hoppers-zh', 'cafe-owners', 'cafe-owners-zh',
             'contact', 'contact-zh', 'privacy', 'privacy-zh']
 SECTIONS = ['', 'curators/', 'picks/', 'gatherings/', 'about/', 'contact/', 'privacy/']
@@ -83,6 +84,17 @@ allhtml = ''.join(pages.values())
 for ev in EVENTS + EXTRA:
     if f'data-ga="{ev}"' not in allhtml and f"'{ev}'" not in js: add('FAIL', 'ga4', f'event {ev} not wired anywhere')
 if 'nodebasehub' not in js: add('WARN', 'ga4', 'GA4 not limited to the live domain (previews will count as visits)')
+
+# 3b. /join ad landing page (served as join.html so UTM query strings survive)
+jp = os.path.join(WEB, 'join.html')
+if not os.path.exists(jp): add('FAIL', 'join', 'no join.html (ads link to /join)')
+else:
+    js_ = read(jp)
+    if 'noindex' not in js_: add('FAIL', 'join', 'join page must be noindex')
+    if 'chat.whatsapp.com' not in js_: add('FAIL', 'join', 'join page has no visible WhatsApp link')
+    jsrc = re.search(r'src="(/assets/js/join\.[^"]+)"', js_)
+    if not jsrc or 'whatsapp_join_click' not in read(os.path.join(WEB, jsrc.group(1).lstrip('/'))): add('FAIL', 'join', 'join page does not send whatsapp_join_click')
+    if re.search(r'^/join\b', read(os.path.join(WEB, '_redirects')), re.M): add('FAIL', 'join', '_redirects catches /join (would drop UTM codes)')
 
 # 4. Content matches the data
 picks_html = pages.get('/picks/', '')

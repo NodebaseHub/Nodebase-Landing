@@ -105,7 +105,7 @@ def join_btn(lang, where, cls='btn', short=False):
             f'data-ga="whatsapp_join_click" data-ga-location="{where}">{WA}{lab}</a>')
 
 # ---------- layout ----------
-def layout(lang, path, title, desc, body, page, current=None, jsonld=None, og_image=None):
+def layout(lang, path, title, desc, body, page, current=None, jsonld=None, og_image=None, curator=None):
     other = 'zh' if lang == 'en' else 'en'
     canon = SITE['url'] + url(lang, path)
     nav = ''.join(f'<a href="{url(lang, k + "/")}"{" aria-current=page" if current == k else ""}>{v}</a>' for k, v in T[lang]['nav'].items())
@@ -134,7 +134,7 @@ def layout(lang, path, title, desc, body, page, current=None, jsonld=None, og_im
 <script defer src="{JS}"></script>
 {ld}
 </head>
-<body data-page="{page}" class="{page}">
+<body data-page="{page}" class="{page}"{(' data-curator="' + e(curator) + '"') if curator else ''}>
 <a class="skip" href="#main">{t(lang, 'skip')}</a>
 <header class="hd"><div class="wrap">
 <a class="logo" href="{url(lang)}">Café Hoppers<small>HK · NodeBase</small></a>
@@ -168,7 +168,7 @@ def pick_card(c, p, lang, h='h3'):
     quote = f'<blockquote>“{e(q(p["quote"]))}”</blockquote>' if p.get('quote') else f'<blockquote class="pending">{t(lang, "pending")}</blockquote>'
     tr = (p.get('try') or {}).get(lang)
     tr = f'<p class="tr">{e(tr)}</p>' if tr else ''
-    return f'''<li class="card{'' if img else ' noimg'}" data-ga="cafe_card_click" data-ga-cafe-name="{e(p['id'])}" data-ga-recommender="{e(c['id'])}">{img}<div class="b">
+    return f'''<li class="card{'' if img else ' noimg'}" data-ga="cafe_card_click" data-ga-cafe-name="{e(p['id'])}" data-ga-recommender="{e(c['id'])}" data-ga-area="{e('/'.join(p.get('districts') or []) or 'tbc')}">{img}<div class="b">
 <span class="mono">{e(area(p, lang) or t(lang, 'area_tbc'))}</span><{h}>{e(p['name'])}</{h}>{quote}{tr}{maps_links(c, p, lang)}
 <a class="by" href="{url(lang, 'curators/' + c['slug'] + '/')}" data-ga="curator_profile_click" data-ga-curator-name="{e(c['id'])}">{mg(c['name'])}<span>{t(lang, 'picked_by')} <b>{e(c['name'])}</b></span></a></div></li>'''
 
@@ -211,7 +211,7 @@ def home(lang):
     steps = ''.join(f'<li><b aria-hidden="true">{i + 1}.</b><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(T[lang]['how']))
     nC, nP, nG = len(D['curators']), len(ALL), len(G['gatherings'])
     body = f'''<div class="wrap">
-<section class="hero"><div><p class="mono">{t(lang, 'brand_tag')}</p><h1>{t(lang, 'hero_h1')}</h1><p class="lede">{t(lang, 'hero_lede')}</p>
+<section class="hero" id="hero"><div><p class="mono">{t(lang, 'brand_tag')}</p><h1>{t(lang, 'hero_h1')}</h1><p class="lede">{t(lang, 'hero_lede')}</p>
 <div class="ctas">{join_btn(lang, 'home_hero', 'btn acc')}<a class="btn ghost" href="{url(lang, 'curators/')}">{t(lang, 'meet')}</a></div><p class="fine">{t(lang, 'free')}</p></div>
 <div class="collage">{pols}</div></section>
 <div class="ledger" role="list"><div role="listitem"><b>{nC}</b><span>{t(lang, 'stat_curators')}</span></div><div role="listitem"><b>{nP}</b><span>{t(lang, 'stat_picks')}</span></div><div role="listitem"><b>{nG}</b><span>{t(lang, 'stat_gatherings')}</span></div><div class="since" role="listitem"><span>{t(lang, 'stat_since')}</span></div></div>
@@ -236,7 +236,7 @@ def curator_page(c, lang):
         quote = f'<blockquote>“{e(q(p["quote"]))}”</blockquote>' if p.get('quote') else f'<blockquote class="pending">{t(lang, "pending")}</blockquote>'
         tr = (p.get('try') or {}).get(lang)
         tr = f'<p class="note">{e(tr)}</p>' if tr else ''
-        ents += (f'<li class="entry" id="{p["slug"]}" data-ga="cafe_card_click" data-ga-cafe-name="{e(p["id"])}" data-ga-recommender="{e(c["id"])}">'
+        ents += (f'<li class="entry" id="{p["slug"]}" data-ga="cafe_card_click" data-ga-cafe-name="{e(p["id"])}" data-ga-recommender="{e(c["id"])}" data-ga-area="{e("/".join(p.get("districts") or []) or "tbc")}">'
                  f'<span class="no" aria-hidden="true">{i + 1:02d}</span>{img}<div><span class="mono">{e(area(p, lang) or t(lang, "area_tbc"))}</span>'
                  f'<h2>{e(p["name"])}</h2>{quote}{tr}{maps_links(c, p, lang)}</div></li>')
     mine = {d for p in ps for d in p.get('districts', [])}
@@ -262,7 +262,7 @@ def curator_page(c, lang):
     first = next((p for p in ps if p.get('photo')), None)
     if first:
         stem = IMG_CACHE[first['photo']][0]; og = f"{SITE['url']}/assets/img/{stem}-{IMG_CACHE[first['photo']][1][-1]}.jpg"
-    return layout(lang, f'curators/{c["slug"]}/', t(lang, 'meta_cur_t', name=n if sum(x['name'] == n for x in D['curators']) == 1 else f"{n} ({c['territory'][lang]})"), t(lang, 'meta_cur_d', name=n, cafes=cafes), body, 'curator', current='curators', jsonld=ld, og_image=og)
+    return layout(lang, f'curators/{c["slug"]}/', t(lang, 'meta_cur_t', name=n if sum(x['name'] == n for x in D['curators']) == 1 else f"{n} ({c['territory'][lang]})"), t(lang, 'meta_cur_d', name=n, cafes=cafes), body, 'curator', current='curators', jsonld=ld, og_image=og, curator=c['id'])
 
 
 # ---------- beta pages ----------
@@ -304,11 +304,11 @@ def picks_page(lang):
     order = sorted(groups, key=lambda k: (k == '', -len(groups[k]), k))
     lab = lambda k: (names.get(k, k) if lang == 'zh' else k) if k else t(lang, 'area_tbc')
     sid = lambda k: slugify(k) or 'tbc'
-    jump = ''.join(f'<a class="chip" href="#{sid(k)}"><span><b>{e(lab(k))}</b> · {len(groups[k])}</span></a>' for k in order)
+    jump = ''.join(f'<a class="chip" href="#{sid(k)}" data-ga="area_jump_click" data-ga-area="{e(k or "tbc")}"><span><b>{e(lab(k))}</b> · {len(groups[k])}</span></a>' for k in order)
     secs = ''
     for k in order:
         cards = ''.join(pick_card(c, p, lang) for c, p in groups[k])
-        secs += (f'<section class="sec area" id="{sid(k)}" aria-labelledby="h-{sid(k)}"><div class="sh"><h2 id="h-{sid(k)}">{e(lab(k))}</h2>'
+        secs += (f'<section class="sec area" id="{sid(k)}" data-area="{e(k or 'tbc')}" aria-labelledby="h-{sid(k)}"><div class="sh"><h2 id="h-{sid(k)}">{e(lab(k))}</h2>'
                  f'<span class="mono">{count_label(len(groups[k]), lang)}</span></div><ul class="cards">{cards}</ul></section>')
     full = SITE['map_embed'].replace('/embed?', '/viewer?')
     n = len(ALL)
@@ -445,6 +445,32 @@ def sitemap(paths):
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows + '</urlset>\n')
 
 
+def join_page():
+    """/join: ad landing hop (served as join.html so the query string is never redirected away)."""
+    return f'''<!doctype html>
+<html lang="en" data-ga4="{SITE['ga4']}" data-wa="{e(SITE['whatsapp'])}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join Café Hoppers HK on WhatsApp</title>
+<meta name="description" content="Opening the Café Hoppers HK WhatsApp group.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="{CSS}">
+<script async src="https://www.googletagmanager.com/gtag/js?id={SITE['ga4']}"></script>
+<script defer src="{JOINJS}"></script>
+</head>
+<body data-page="join" class="join-hop">
+<main id="main" class="wrap"><section class="phero">
+<p class="mono">Café Hoppers HK</p><h1>Opening <em>WhatsApp</em>…</h1>
+<p class="lede">If nothing happens, tap the button below. 如未自動開啟，請按下面的按鈕。</p>
+<p><a class="btn acc" href="{e(SITE['whatsapp'])}" rel="noopener">{WA}Tap to join · 加入</a></p>
+<p class="fine">{t('en', 'free')}</p>
+</section></main>
+</body>
+</html>
+'''
+
 def write(path, s):
     fp = os.path.join(OUT, path); os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, 'w', encoding='utf-8', newline='\n').write(s)
@@ -455,7 +481,8 @@ def build():
     os.makedirs(OUT, exist_ok=True)
     for sub in ('css', 'js'):
         shutil.rmtree(os.path.join(OUT, 'assets', sub), ignore_errors=True)
-    CSS, JS = asset('site.css'), asset('site.js')
+    global JOINJS
+    CSS, JS, JOINJS = asset('site.css'), asset('site.js'), asset('join.js')
     shutil.copy(os.path.join(SRC_IMG, 'assets/images/favicon.png'), os.path.join(OUT, 'assets', 'favicon.png'))
     shutil.copy(os.path.join(SRC_IMG, 'assets/images/og-share.jpg'), os.path.join(OUT, 'assets', 'og-share.jpg'))
     n = 0
@@ -466,6 +493,7 @@ def build():
         for pth, fn in PAGES:
             write(url(lang, pth).lstrip('/') + 'index.html', fn(lang)); n += 1
     write('404.html', notfound_page()); n += 1
+    write('join.html', join_page()); n += 1
     write('_redirects', '# Old v2.2 URLs -> v3 (301 = permanent). Generated by tools/build_site.py\n' + ''.join(f'{a} {b} 301\n' for a, b in REDIRECTS))
     write('_headers', HEADERS)
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE['url'] + '/sitemap.xml\n')
