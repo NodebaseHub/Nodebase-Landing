@@ -2,10 +2,10 @@
   "_schema_version": 2,
   "_about": "Long-form copy for About, Contact, Privacy and 404, EN + 繁中. Drafted by Claude 2026-12-11 for JT's approval (status below). Paragraph text is plain; **bold** not supported.",
   "_status": {
-    "about": "draft - awaiting JT",
-    "contact": "draft - awaiting JT; zh form switched from dead Tally form (w5jN9x returns 404) to the Airtable form",
-    "privacy": "rewritten 2026-12-11 per JT: generic third-party wording, no tools or company named; awaiting JT approval",
-    "notfound": "draft - awaiting JT"
+    "about": "approved by JT 2026-12-11",
+    "contact": "approved by JT 2026-12-11",
+    "privacy": "approved by JT 2026-12-11",
+    "notfound": "approved by JT 2026-12-11"
   },
   "en": {
     "curators": {

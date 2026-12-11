@@ -1,5 +1,11 @@
 # Changelog — nodebasehub.com
 
+## 3.0.0-rc.1 — 2026-12-11 (branch redesign/field-notes-v3)
+- GA4 measurement plan (docs/GA4-Measurement-Plan.md): page context on every event, scroll 25/50/75/90, visible time on page, pick/area views, people-vs-location browse mode, all link clicks.
+- /join ad landing page (whatsapp_join_click with ad_code). Owner opt-out: ?notrack=1.
+- Privacy notice rewritten in general terms (no tools or company named).
+- JT approved About, Contact, Privacy, 404 copy and Boris's one-liner; "FN Roastery" name kept.
+
 ## 3.0.0-beta.1 — 2026-12-11 (branch redesign/field-notes-v3, not live)
 Added
 - Pages, EN + 繁中: Curators index, Picks (grouped by area, with the community map), Gatherings, About, Contact, Privacy; plus a 404 page.
