@@ -760,6 +760,24 @@
           "photo": "assets/images/KactusCoffee.jpg",
           "photo_alt": "Kactus Koffee",
           "maps_url": "https://share.google/HElssQ9aFNJGYMT26"
+        },
+        {
+          "id": "AMO AGO",
+          "directions_id": "AMO AGO",
+          "name": "AMO AGO",
+          "location": {
+            "en": "Central",
+            "zh": "中環"
+          },
+          "quote": "\"AMO AGO has a wide range of lovely bakery/pastry options with a small range but decent coffee/tea options, if anyone hasn't explored it yet. Their pastries have also been children approved :)\"",
+          "try": {
+            "en": null,
+            "zh": null
+          },
+          "status": "live",
+          "photo": "assets/images/amo-ago.jpg",
+          "photo_alt": "Pastry at AMO AGO, Central",
+          "maps_url": "https://share.google/S1OULpViNz6bYeLDi"
         }
       ]
     },
@@ -826,6 +844,93 @@
           "photo": "assets/images/Triooo-adrian.png",
           "photo_alt": "Trioo Coffee",
           "maps_url": "https://share.google/SFpf3sKuhvPbADSbD"
+        }
+      ]
+    },
+    {
+      "id": "Ariel",
+      "name": "Ariel",
+      "initial": "Ar",
+      "descriptor": {
+        "en": "Knows where a good latte costs under $30.",
+        "zh": "識得去邊度飲 $30 以下嘅好拿鐵。"
+      },
+      "territory": {
+        "en": "Hong Kong",
+        "zh": "香港"
+      },
+      "picks": [
+        {
+          "id": "Free D Coffee",
+          "directions_id": "Free D Coffee",
+          "name": "Free D Coffee",
+          "location": {
+            "en": "Sheung Wan · Kwun Tong",
+            "zh": "上環 · 觀塘"
+          },
+          "quote": "\"Try Free D Coffee, their latte is nice! And it's $26 around. Super nice deal\"",
+          "try": {
+            "en": "Try: Latte",
+            "zh": "試試：拿鐵"
+          },
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "maps_url": "https://share.google/h2jvp6zIs9mb5Pkha",
+          "branches": [
+            {
+              "id": "Free D Coffee Sheung Wan",
+              "label": {
+                "en": "Sheung Wan",
+                "zh": "上環"
+              },
+              "maps_url": "https://share.google/h2jvp6zIs9mb5Pkha"
+            },
+            {
+              "id": "Free D Coffee Kwun Tong",
+              "label": {
+                "en": "Kwun Tong",
+                "zh": "觀塘"
+              },
+              "maps_url": "https://share.google/9D4yG80sglF3L7Xq5"
+            }
+          ]
+        },
+        {
+          "id": "Winston Coffee",
+          "directions_id": "Winston Coffee",
+          "name": "Winston Coffee",
+          "location": {
+            "en": "Sai Ying Pun · Tai Hang",
+            "zh": "西營盤 · 大坑"
+          },
+          "quote": "\"Winston Coffee is nice too, I usually drink latte and flat white\"",
+          "try": {
+            "en": "Try: Latte, Flat white",
+            "zh": "試試：拿鐵、Flat white"
+          },
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "maps_url": "https://share.google/arsCfD8u4nKajsiu6",
+          "branches": [
+            {
+              "id": "Winston Coffee Sai Ying Pun",
+              "label": {
+                "en": "Sai Ying Pun",
+                "zh": "西營盤"
+              },
+              "maps_url": "https://share.google/arsCfD8u4nKajsiu6"
+            },
+            {
+              "id": "Winston Coffee Tai Hang",
+              "label": {
+                "en": "Tai Hang",
+                "zh": "大坑"
+              },
+              "maps_url": "https://share.google/yCIYDF9dGml9QGPZa"
+            }
+          ]
         }
       ]
     }
