@@ -760,6 +760,24 @@
           "photo": "assets/images/KactusCoffee.jpg",
           "photo_alt": "Kactus Koffee",
           "maps_url": "https://share.google/HElssQ9aFNJGYMT26"
+        },
+        {
+          "id": "AMO AGO",
+          "directions_id": "AMO AGO",
+          "name": "AMO AGO",
+          "location": {
+            "en": "Central",
+            "zh": "中環"
+          },
+          "quote": "\"AMO AGO has a wide range of lovely bakery/pastry options with a small range but decent decent coffee/tea options, if anyone hasn't explored it yet. Their pastries have also been children approved :)\"",
+          "try": {
+            "en": null,
+            "zh": null
+          },
+          "status": "live",
+          "photo": "assets/images/amo-ago.jpg",
+          "photo_alt": "Pastry at AMO AGO, Central",
+          "maps_url": "https://share.google/S1OULpViNz6bYeLDi"
         }
       ]
     },
