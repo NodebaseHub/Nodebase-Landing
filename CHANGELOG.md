@@ -1,5 +1,11 @@
 # Changelog — nodebasehub.com
 
+## v3.1.0 (2026-12-11) — typeface C "Index", chosen by JT
+- One typeface site-wide: Schibsted Grotesk (self-hosted, 37 KB, replaces 3 font files ~146 KB). Headings 800 weight, tight spacing.
+- Dropped the "AI default" recipe: no italic accent words, no coloured em, no mono/uppercase labels, square buttons instead of pills.
+- Phone polaroid captions resized so café names aren't cut off.
+- Fraunces, Newsreader and Inter files kept in assets/fonts (unused) until JT OKs removal.
+
 ## v3.0.1 (2026-12-11)
 - Heading font Fraunces -> Newsreader (Fraunces' J dips below the line and read as crooked; Newsreader J sits on the baseline). Self-hosted, Latin subset, 47 KB + 50 KB.
 - Contact page: both columns now start on the same line (EMAIL / SEND A MESSAGE labels), form box sized to the form (720 px desktop, 880 px phone) so nothing is cut off or left blank.

@@ -128,7 +128,7 @@ def layout(lang, path, title, desc, body, page, current=None, jsonld=None, og_im
 <meta property="og:image" content="{ogi}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4EEE3">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{CSS}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={SITE['ga4']}"></script>
 <script defer src="{JS}"></script>
