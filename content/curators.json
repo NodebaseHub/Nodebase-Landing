@@ -846,6 +846,93 @@
           "maps_url": "https://share.google/SFpf3sKuhvPbADSbD"
         }
       ]
+    },
+    {
+      "id": "Ariel",
+      "name": "Ariel",
+      "initial": "Ar",
+      "descriptor": {
+        "en": "Knows where a good latte costs under $30.",
+        "zh": "識得去邊度飲 $30 以下嘅好拿鐵。"
+      },
+      "territory": {
+        "en": "HK Island ↔ Kowloon",
+        "zh": "港島 ↔ 九龍"
+      },
+      "picks": [
+        {
+          "id": "Free D Coffee Sheung Wan",
+          "directions_id": "Free D Coffee Sheung Wan",
+          "name": "Free D Coffee",
+          "location": {
+            "en": "Sheung Wan",
+            "zh": "上環"
+          },
+          "quote": "\"Try Free D Coffee, their latte is nice! And it's $26 around. Super nice deal\"",
+          "try": {
+            "en": "Try: Latte",
+            "zh": "試試：拿鐵"
+          },
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "maps_url": "https://share.google/h2jvp6zIs9mb5Pkha"
+        },
+        {
+          "id": "Free D Coffee Kwun Tong",
+          "directions_id": "Free D Coffee Kwun Tong",
+          "name": "Free D Coffee",
+          "location": {
+            "en": "Kwun Tong",
+            "zh": "觀塘"
+          },
+          "quote": "\"Try Free D Coffee, their latte is nice! And it's $26 around. Super nice deal\"",
+          "try": {
+            "en": "Try: Latte",
+            "zh": "試試：拿鐵"
+          },
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "maps_url": "https://share.google/9D4yG80sglF3L7Xq5"
+        },
+        {
+          "id": "Winston Coffee Sai Ying Pun",
+          "directions_id": "Winston Coffee Sai Ying Pun",
+          "name": "Winston Coffee",
+          "location": {
+            "en": "Sai Ying Pun",
+            "zh": "西營盤"
+          },
+          "quote": "\"Winston Coffee is nice too, I usually drink latte and flat white\"",
+          "try": {
+            "en": "Try: Latte, Flat white",
+            "zh": "試試：拿鐵、Flat white"
+          },
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "maps_url": "https://share.google/arsCfD8u4nKajsiu6"
+        },
+        {
+          "id": "Winston Coffee Tai Hang",
+          "directions_id": "Winston Coffee Tai Hang",
+          "name": "Winston Coffee",
+          "location": {
+            "en": "Tai Hang",
+            "zh": "大坑"
+          },
+          "quote": "\"Winston Coffee is nice too, I usually drink latte and flat white\"",
+          "try": {
+            "en": "Try: Latte, Flat white",
+            "zh": "試試：拿鐵、Flat white"
+          },
+          "status": "live",
+          "photo": null,
+          "photo_alt": null,
+          "maps_url": "https://share.google/yCIYDF9dGml9QGPZa"
+        }
+      ]
     }
   ]
 }
