@@ -1,0 +1,114 @@
+{
+  "_schema_version": 2,
+  "_about": "Community gatherings. Stories are the published English text and stay in English on both languages. photo_consent must be true (logged in the Consent Register) before a photo with people is shown; otherwise fallback_photo (café only) is used.",
+  "gatherings": [
+    {
+      "n": 1,
+      "date": "2026-05-10",
+      "title": {
+        "en": "Café Run · The Station",
+        "zh": "咖啡跑 · The Station"
+      },
+      "pick": {
+        "curator": "adrian-station",
+        "pick": "the-station-cafe"
+      },
+      "host": {
+        "en": "Hosted by Adrian",
+        "zh": "由 Adrian 主辦"
+      },
+      "attendees": [],
+      "story": "Harbour run stretched to Wanchai — Dave hit a personal best. Ice lattes and espresso smoothies waiting at Adrian's café after. Turns out caffeine pulls harder than the finish line.",
+      "photo": "assets/images/the-station-run.jpg",
+      "photo_consent": true,
+      "fallback_photo": null,
+      "photo_alt": {
+        "en": "Runners outside The Station Café, Sheung Wan",
+        "zh": "上環 The Station Café 門外的跑手"
+      }
+    },
+    {
+      "n": 2,
+      "date": "2026-05-23",
+      "title": {
+        "en": "Trying Michael's pick · Milligram Coffee",
+        "zh": "試 Michael 的精選 · Milligram Coffee"
+      },
+      "pick": {
+        "curator": "michael",
+        "pick": "milligram-coffee"
+      },
+      "host": null,
+      "attendees": [
+        "Michael",
+        "Yin",
+        "Emma",
+        "Min"
+      ],
+      "story": "Charcoal latte — smooth, slightly powdery, with a sweet undertone. Canelés fresh from the oven. Six people, two hours, no agenda needed.",
+      "photo": "assets/images/milligrammeetup.jpg",
+      "photo_consent": true,
+      "fallback_photo": null,
+      "photo_alt": {
+        "en": "Café Hoppers at Milligram Coffee, Central",
+        "zh": "Café Hoppers 在中環 Milligram Coffee"
+      }
+    },
+    {
+      "n": 3,
+      "date": "2026-06-20",
+      "title": {
+        "en": "Trying JT's pick · Africa Coffee & Tea",
+        "zh": "試 JT 的精選 · Africa Coffee & Tea"
+      },
+      "pick": {
+        "curator": "jt",
+        "pick": "africa-coffee-and-tea"
+      },
+      "host": null,
+      "attendees": [
+        "JT",
+        "Yin",
+        "Emma",
+        "Adrian"
+      ],
+      "story": "Four single-origin pours, four countries — Ethiopia, Uganda, Kenya, Rwanda. Rwanda's floral notes were the surprise of the table. African art on the walls, sea views from the 15th floor, four hours that felt like one.",
+      "photo": "assets/images/20260620_ACT.jpg",
+      "photo_consent": true,
+      "fallback_photo": "assets/images/ACT-pourover.jpg",
+      "photo_alt": {
+        "en": "Pour-over tasting at Africa Coffee & Tea",
+        "zh": "Africa Coffee & Tea 手沖品鑑"
+      }
+    },
+    {
+      "n": 4,
+      "date": "2026-07-04",
+      "title": {
+        "en": "Trying Yin's pick · Moonary Coffee",
+        "zh": "試 Yin 的精選 · Moonary Coffee"
+      },
+      "pick": {
+        "curator": "yin",
+        "pick": "moonary-coffee"
+      },
+      "host": null,
+      "attendees": [
+        "Yin",
+        "Emma",
+        "David",
+        "JT",
+        "Gene"
+      ],
+      "story": "Yin picked and led the meetup at Moonary — retro speakeasy vibe, one big communal table upstairs. Orange Spice Americano with orange zest squeezed tableside, tasted like warm mulled wine. Banana bread with coffee cream was the standout. Great place for specialty coffees or for remote work! As we've found out!",
+      "photo": "assets/images/Moonary-Meetup-20260704_111543.jpg",
+      "photo_consent": true,
+      "fallback_photo": "assets/images/MoonaryIMG-20260704-WA0010.jpg",
+      "photo_alt": {
+        "en": "Orange-slice dessert at Moonary Coffee, Central",
+        "zh": "中環 Moonary Coffee 的甜品"
+      }
+    }
+  ],
+  "_consent_note": "photo_consent confirmed by JT in the project thread on 11 Dec 2026 (all 4 gathering photos OK for public)."
+}

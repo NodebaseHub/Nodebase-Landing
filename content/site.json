@@ -1,0 +1,155 @@
+{
+  "_schema_version": 2,
+  "_about": "All interface copy for EN and 繁中 (HK). One place to edit wording.",
+  "site": {
+    "url": "https://nodebasehub.com",
+    "ga4": "G-WK983SLBZX",
+    "whatsapp": "https://chat.whatsapp.com/IEDGaAcOyh9Cf5mApGQ5ds",
+    "email": "jonathan@nodebasehub.com",
+    "privacy_email": "privacy@nodebasehub.com",
+    "first_gathering": "2026-05-10",
+    "instagram": null,
+    "facebook": "https://www.facebook.com/profile.php?id=61586124884648",
+    "map_embed": "https://www.google.com/maps/d/embed?mid=1YMElzGlLqixt2MrpxP6aObntkjSTPFA&ehbc=2E312F"
+  },
+  "t": {
+    "en": {
+      "brand_tag": "Hong Kong · a café notebook",
+      "nav": {
+        "curators": "Curators",
+        "picks": "Picks",
+        "gatherings": "Gatherings",
+        "about": "About"
+      },
+      "join": "Join on WhatsApp",
+      "join_short": "Join",
+      "lang_other": "繁",
+      "lang_label": "中文版本",
+      "skip": "Skip to content",
+      "menu": "Menu",
+      "hero_h1": "Hong Kong cafés, <br>picked by people <em>you can name.</em>",
+      "hero_lede": "Café Hoppers is a small community of coffee people in Hong Kong. Every café on this site is somebody’s pick, in their own words.",
+      "meet": "Meet the curators",
+      "free": "Free · a small group · no spam",
+      "stat_curators": "curators",
+      "stat_picks": "picks",
+      "stat_gatherings": "gatherings",
+      "stat_since": "First gathering 10 May 2026",
+      "latest_h": "From the <em>notebook</em>",
+      "all_picks": "All {n} picks",
+      "cur_h": "The people <em>behind the picks</em>",
+      "all_cur": "See all {n} curators",
+      "how_h": "How a pick gets on the map",
+      "how": [
+        [
+          "Hop",
+          "Go to a café you love, or one you have never tried."
+        ],
+        [
+          "Pick",
+          "Share it in the WhatsApp group, with one honest line on why."
+        ],
+        [
+          "Get named",
+          "Your pick goes on the site under your name. That is your trail."
+        ]
+      ],
+      "gath_h": "Gatherings",
+      "gath_s": "We go and try one member’s pick together.",
+      "all_gath": "All gatherings",
+      "join_h": "Come hop <em>with us.</em>",
+      "join_p": "Join the WhatsApp group, share a café you love, and see it here under your name.",
+      "picked_by": "Picked by",
+      "try": "Try",
+      "pending": "Quote coming soon",
+      "area_tbc": "Area to confirm",
+      "maps": "Open in Google Maps",
+      "pick_one": "pick",
+      "pick_many": "picks",
+      "curator_no": "Curator No.",
+      "territory": "Territory",
+      "on_map": "Picks on the map",
+      "trail": "{name}’s <em>trail</em>",
+      "newest": "In {name}’s own words",
+      "like_h": "Like {name}’s taste?",
+      "like_p": "{name} shares new finds in the WhatsApp group first. Join to hear about them, and add your own.",
+      "more_cur": "More <em>curators</em>",
+      "footer": "Café Hoppers is run by NodeBase, Hong Kong.",
+      "privacy": "Privacy",
+      "contact": "Contact",
+      "meta_home_t": "Café Hoppers HK · Hong Kong cafés picked by people you can name",
+      "meta_home_d": "A small community of Hong Kong coffee people. Every café is a named member’s pick, in their own words. Join us on WhatsApp.",
+      "meta_cur_t": "{name} · Café picks in Hong Kong · Café Hoppers",
+      "meta_cur_d": "{name}’s café picks in Hong Kong, in their own words: {cafes}."
+    },
+    "zh": {
+      "brand_tag": "香港 · 一本咖啡筆記",
+      "nav": {
+        "curators": "推介人",
+        "picks": "精選",
+        "gatherings": "聚會",
+        "about": "關於"
+      },
+      "join": "加入 WhatsApp 社群",
+      "join_short": "加入",
+      "lang_other": "EN",
+      "lang_label": "English version",
+      "skip": "跳至內容",
+      "menu": "選單",
+      "hero_h1": "香港咖啡店，<br>由<em>叫得出名字</em>的人<br>親自推介。",
+      "hero_lede": "Café Hoppers 是一群香港咖啡人組成的小社群。網站上每一間咖啡店，都是某位成員的推介，用他們自己的話寫成。",
+      "meet": "認識推介人",
+      "free": "免費 · 小社群 · 不會濫發訊息",
+      "stat_curators": "位推介人",
+      "stat_picks": "個精選",
+      "stat_gatherings": "次聚會",
+      "stat_since": "第一次聚會：2026年5月10日",
+      "latest_h": "最新精選",
+      "all_picks": "全部 {n} 個精選",
+      "cur_h": "地圖背後的人",
+      "all_cur": "查看全部 {n} 位推介人",
+      "how_h": "一間咖啡店如何登上地圖",
+      "how": [
+        [
+          "去",
+          "去一間你喜歡、或者從未去過的咖啡店。"
+        ],
+        [
+          "推介",
+          "在 WhatsApp 群組分享，附上一句真心話。"
+        ],
+        [
+          "留名",
+          "你的推介會以你的名字刊登在網站上，成為你的足跡。"
+        ]
+      ],
+      "gath_h": "聚會",
+      "gath_s": "一起去試某位成員的推介。",
+      "all_gath": "全部聚會",
+      "join_h": "一起<em>去飲咖啡。</em>",
+      "join_p": "加入 WhatsApp 群組，分享你喜歡的咖啡店，然後在這裡看見你的名字。",
+      "picked_by": "推介人",
+      "try": "試試",
+      "pending": "評語即將更新",
+      "area_tbc": "地區待確認",
+      "maps": "在 Google 地圖開啟",
+      "pick_one": "個精選",
+      "pick_many": "個精選",
+      "curator_no": "推介人編號",
+      "territory": "地區",
+      "on_map": "地圖上的精選",
+      "trail": "{name} 的<em>足跡</em>",
+      "newest": "{name} 的原話",
+      "like_h": "喜歡 {name} 的品味？",
+      "like_p": "{name} 會先在 WhatsApp 群組分享新發現。加入社群，第一時間知道，也可以分享你的推介。",
+      "more_cur": "更多<em>推介人</em>",
+      "footer": "Café Hoppers 由 NodeBase（香港）營運。",
+      "privacy": "私隱政策",
+      "contact": "聯絡我們",
+      "meta_home_t": "Café Hoppers HK · 由叫得出名字的人推介的香港咖啡店",
+      "meta_home_d": "一群香港咖啡人組成的小社群。每間咖啡店都是成員親自推介，附上他們的原話。歡迎加入 WhatsApp 社群。",
+      "meta_cur_t": "{name} · 香港咖啡店精選 · Café Hoppers",
+      "meta_cur_d": "{name} 在香港推介的咖啡店及原話：{cafes}。"
+    }
+  }
+}
