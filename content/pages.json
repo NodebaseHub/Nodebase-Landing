@@ -4,7 +4,7 @@
   "_status": {
     "about": "draft - awaiting JT",
     "contact": "draft - awaiting JT; zh form switched from dead Tally form (w5jN9x returns 404) to the Airtable form",
-    "privacy": "draft - awaiting JT (entity name and processors to confirm)",
+    "privacy": "rewritten 2026-12-11 per JT: generic third-party wording, no tools or company named; awaiting JT approval",
     "notfound": "draft - awaiting JT"
   },
   "en": {
@@ -82,65 +82,60 @@
       "meta_t": "Privacy · Café Hoppers HK",
       "meta_d": "How Café Hoppers HK handles personal data, in plain English, under Hong Kong’s Personal Data (Privacy) Ordinance.",
       "kicker": "Privacy",
-      "h1": "Privacy, <em>in plain English</em>",
+      "h1": "Privacy <em>notice</em>",
       "updated": "Last updated: December 2026",
       "sections": [
         {
-          "h": "Who we are",
+          "h": "About this notice",
           "p": [
-            "Café Hoppers HK is run by NodeBase (Café Tech Limited, Hong Kong). We follow Hong Kong’s Personal Data (Privacy) Ordinance (PDPO)."
+            "This notice explains how Café Hoppers HK (“we”, “us”) handles personal data collected through this website and our community channels. We handle personal data in line with the Personal Data (Privacy) Ordinance (Cap. 486) of Hong Kong."
           ]
         },
         {
-          "h": "What we collect",
+          "h": "Personal data we collect",
           "li": [
-            "What you send us through the contact form or by email: usually your name, email and message.",
-            "Curators’ first names and café picks, which we publish only with the curator’s agreement.",
-            "Anonymous visit statistics from Google Analytics 4: pages viewed, buttons tapped, rough location and device type. We don’t use it to identify you."
+            "Information you choose to give us, for example when you contact us or share a café recommendation, such as your name, contact details and message.",
+            "The first names and café recommendations of community members, which we publish only with their agreement.",
+            "General technical and usage information about visits to this website, collected automatically, which does not on its own identify you."
           ],
           "p": [
-            "We don’t collect payment details."
-          ]
-        },
-        {
-          "h": "Services we use",
-          "li": [
-            "Google Analytics 4, to understand which pages and cafés people use. It sets cookies.",
-            "Airtable, which runs our contact form.",
-            "Google Maps, for the map and directions links. Google may set its own cookies when you use them.",
-            "WhatsApp, for the community group. If you join, other members can see your name and number, and WhatsApp’s own terms apply."
-          ],
-          "p": [
-            "You can block analytics with your browser settings or Google’s opt-out add-on, and the site still works."
+            "We do not collect payment information."
           ]
         },
         {
           "h": "How we use it",
           "li": [
-            "To reply to you.",
-            "To publish curators’ picks under their names.",
-            "To see what is useful on the site and improve it."
+            "To respond to enquiries and requests.",
+            "To publish community recommendations under the member’s name, with their agreement.",
+            "To operate, maintain and improve the website and community."
           ],
           "p": [
-            "We don’t sell, rent or share your personal data with anyone for their marketing."
+            "We do not sell, rent or provide personal data to others for their direct marketing."
+          ]
+        },
+        {
+          "h": "Third-party service providers",
+          "p": [
+            "We use trusted third-party software and service providers to operate the website, receive enquiries, understand website usage and host our community channels. Some of these providers may use cookies or similar technologies and may process data outside Hong Kong. They handle data on our behalf or under their own terms, and only for the purposes described here.",
+            "You can disable cookies in your browser settings. The website will continue to work."
           ]
         },
         {
           "h": "Your rights",
           "p": [
-            "Under the PDPO you can ask to see the personal data we hold about you, correct it, or have it removed. Curators can ask for their name or a pick to be changed or taken down at any time. Email privacy@nodebasehub.com and we will act on it within 40 days, usually much sooner."
+            "You may ask to access or correct the personal data we hold about you, or ask us to remove it. Community members may ask for their name or recommendation to be amended or withdrawn at any time. We will respond within 40 days of receiving a request, as required by law."
           ]
         },
         {
-          "h": "How long we keep it",
+          "h": "Retention and security",
           "p": [
-            "Only as long as we need it for the reasons above, unless the law requires longer."
+            "We keep personal data only for as long as necessary for the purposes above, unless the law requires otherwise, and take reasonable steps to protect it against unauthorised access, loss or misuse."
           ]
         },
         {
-          "h": "Changes",
+          "h": "Changes and contact",
           "p": [
-            "If we change this policy, we will update this page and the date at the top."
+            "We may update this notice from time to time. The date at the top shows the latest version. Please send any questions or requests about personal data to the address below."
           ]
         }
       ]
@@ -228,65 +223,60 @@
       "meta_t": "私隱政策 · Café Hoppers HK",
       "meta_d": "Café Hoppers HK 如何根據香港《個人資料（私隱）條例》處理個人資料。",
       "kicker": "私隱政策",
-      "h1": "私隱政策",
+      "h1": "私隱<em>聲明</em>",
       "updated": "最後更新：2026 年 12 月",
       "sections": [
         {
-          "h": "我們是誰",
+          "h": "關於本聲明",
           "p": [
-            "Café Hoppers HK 由 NodeBase（Café Tech Limited，香港）營運，並遵守香港《個人資料（私隱）條例》。"
+            "本聲明說明 Café Hoppers HK（「我們」）如何處理透過本網站及社群渠道收集的個人資料。我們會按照香港《個人資料（私隱）條例》（第 486 章）處理個人資料。"
           ]
         },
         {
-          "h": "我們收集的資料",
+          "h": "我們收集的個人資料",
           "li": [
-            "你透過聯絡表格或電郵提供的資料：通常是姓名、電郵及訊息內容。",
-            "推介人的名字及咖啡店推介，只會在推介人同意下刊登。",
-            "Google Analytics 4 的匿名瀏覽統計：瀏覽的頁面、點擊的按鈕、大概位置及裝置類型。我們不會用它來識別你。"
+            "你選擇提供的資料，例如聯絡我們或分享咖啡店推介時提供的姓名、聯絡資料及訊息內容。",
+            "社群成員的名字及咖啡店推介，只會在其同意下刊登。",
+            "瀏覽本網站時自動收集的一般技術及使用資料，此類資料本身不能識別你的身分。"
           ],
           "p": [
-            "我們不會收集任何付款資料。"
+            "我們不會收集付款資料。"
           ]
         },
         {
-          "h": "我們使用的服務",
+          "h": "資料用途",
           "li": [
-            "Google Analytics 4：了解大家使用哪些頁面及咖啡店，會設定 Cookie。",
-            "Airtable：用於我們的聯絡表格。",
-            "Google 地圖：用於地圖及導航連結，使用時 Google 可能會設定其 Cookie。",
-            "WhatsApp：用於社群群組。加入後，其他成員可看到你的名字及電話號碼，並受 WhatsApp 條款約束。"
+            "回覆查詢及要求。",
+            "在成員同意下，以其名字刊登社群推介。",
+            "營運、維護及改善本網站及社群。"
           ],
           "p": [
-            "你可以透過瀏覽器設定或 Google 的停用外掛程式封鎖分析功能，網站仍可正常使用。"
+            "我們不會出售、出租或向他人提供個人資料作直接促銷用途。"
           ]
         },
         {
-          "h": "我們如何使用資料",
-          "li": [
-            "回覆你的查詢。",
-            "以推介人的名字刊登其推介。",
-            "了解網站哪些內容有用，並加以改善。"
-          ],
+          "h": "第三方服務供應商",
           "p": [
-            "我們不會出售、出租或向任何人提供你的個人資料作其市場推廣用途。"
+            "我們使用可信賴的第三方軟件及服務供應商，以營運網站、接收查詢、了解網站使用情況及管理社群渠道。部分供應商可能使用 Cookie 或類似技術，並可能在香港以外地區處理資料。他們會代表我們或按其本身條款處理資料，並只用於本聲明所述的用途。",
+            "你可以在瀏覽器設定中停用 Cookie，網站仍可正常使用。"
           ]
         },
         {
           "h": "你的權利",
           "p": [
-            "根據《私隱條例》，你可以要求查閱、更正或移除我們持有關於你的個人資料。推介人可隨時要求修改或移除其名字或推介。請電郵至 privacy@nodebasehub.com，我們會在 40 日內處理，通常會快得多。"
+            "你可要求查閱或更正我們持有關於你的個人資料，或要求我們將其移除。社群成員可隨時要求修改或撤回其名字或推介。我們會按法例要求，在收到要求後 40 日內回覆。"
           ]
         },
         {
-          "h": "資料保留",
+          "h": "資料保留及保安",
           "p": [
-            "我們只會在達成上述目的所需的期間內保留資料，除非法律要求更長時間。"
+            "我們只會在達成上述目的所需的期間內保留個人資料（法律另有規定除外），並採取合理措施保障資料免受未經授權的存取、遺失或誤用。"
           ]
         },
         {
-          "h": "政策更新",
+          "h": "更新及聯絡",
           "p": [
-            "如本政策有任何更改，我們會更新此頁面及頁首日期。"
+            "我們可能不時更新本聲明，頁首日期為最新版本日期。如對個人資料有任何查詢或要求，請電郵至以下地址。"
           ]
         }
       ]
