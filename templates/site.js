@@ -14,18 +14,26 @@
   var GROUP = { home: 'Home', curators: 'People', curator: 'People', picks: 'Places', gatherings: 'Gatherings',
                 about: 'About', contact: 'Contact', privacy: 'Legal', notfound: 'Not found' }[PAGE] || 'Other';
 
+  // Owner opt-out: open any page with ?notrack=1 once on a device to stop it being counted (?notrack=0 undoes it).
+  var NOTRACK = false;
+  try {
+    var nt = new URLSearchParams(location.search).get('notrack');
+    if (nt === '1') localStorage.setItem('ch_notrack', '1');
+    if (nt === '0') localStorage.removeItem('ch_notrack');
+    NOTRACK = localStorage.getItem('ch_notrack') === '1';
+  } catch (e) {}
   // Only the live domain reports to GA4, so previews and local tests don't pollute the data.
   var LIVE = /(^|\.)nodebasehub\.com$/.test(location.hostname);
   var cfg = { content_group: GROUP, page_type: PAGE, page_lang: LANG };
   if (CURATOR) cfg.curator_name = CURATOR;
-  if (GA && LIVE) { gtag('js', new Date()); gtag('config', GA, cfg); }
+  if (GA && LIVE && !NOTRACK) { gtag('js', new Date()); gtag('config', GA, cfg); }
 
   function send(name, params) {
     params = params || {};
     params.page_type = PAGE; params.page_lang = LANG;
     if (CURATOR && !params.curator_name) params.curator_name = CURATOR;
     for (var k in params) if (params[k] === '' || params[k] == null) delete params[k];
-    try { gtag('event', name, params); } catch (e) {}
+    if (!NOTRACK) { try { gtag('event', name, params); } catch (e) {} }
     if (window.CH_DEBUG) console.log('[ga]', name, JSON.stringify(params));
   }
   function sectionOf(el) {

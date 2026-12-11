@@ -61,7 +61,10 @@ Visits to previews and local tests are not sent: tracking only runs on nodebaseh
 3. **Enhanced Measurement.** Go to Admin › Data streams › web stream. Keep Enhanced Measurement **on**: page views, outbound clicks, site search and form interactions. Its own "scroll" event duplicates ours at 90%, which does no harm.
 4. **Search Console.** Verify nodebasehub.com as a Domain property in Google Search Console, then submit `https://nodebasehub.com/sitemap.xml`. Then link it in GA4 under Admin › Product links › Search Console links. That adds the Queries and Google organic search reports.
 5. **Data retention.** Go to Admin › Data collection › Data retention and set it to **14 months**. The default is 2 months, which is too short to see SEO growth.
-6. **Internal traffic (optional).** Go to Admin › Data streams › Configure tag settings › Define internal traffic, add your home IP, then set the filter to Active. Your own visits then stay out of the numbers.
+6. **Exclude your own visits.** Two layers, use both:
+   - **Every device (phone included): one tap.** On each phone, laptop and browser you use, open `https://nodebasehub.com/?notrack=1` once. That device is then never counted. The setting stays until you clear the browser's site data. To undo it, open `?notrack=0`. Repeat on each browser, because Chrome and Safari keep separate settings.
+   - **Home Wi-Fi: IP filter.** Google "what is my IP" while on home Wi-Fi. In GA4, go to Admin › Data streams › web stream › Configure tag settings › Show more › Define internal traffic › Create, and enter that IP with the rule "IP address equals". Then go to Admin › Data collection and modification › Data filters › Internal traffic, set it to **Active** and save. Home IPs can change, so check this every few months.
+   - An IP filter does **not** work for a phone on mobile data. The carrier changes the phone's IP all the time and shares it with other users, so blocking it could also block real visitors. That's why the phone uses the one-tap opt-out instead.
 
 ## 5. Ads → WhatsApp joins
 
