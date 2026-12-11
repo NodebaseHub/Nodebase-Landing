@@ -1,5 +1,21 @@
 # Changelog — nodebasehub.com
 
+## 3.0.0-beta.1 — 2026-12-11 (branch redesign/field-notes-v3, not live)
+Added
+- Pages, EN + 繁中: Curators index, Picks (grouped by area, with the community map), Gatherings, About, Contact, Privacy; plus a 404 page.
+- Cloudflare files: `_redirects` (every old v2.2 URL → new page, 301), `_headers` (CSP, HSTS, nosniff, referrer, permissions, caching), `sitemap.xml` (with EN/繁中 alternates), clean `robots.txt` (no longer lists hidden pages).
+- `content/pages.json` for long-form page copy; `tools/release_check_v3.py` (rebuilds, then checks pages, GA4 events, links, redirects, headers, leaks, positioning words, consent, weight).
+- GA4: `gathering_view` (Gatherings page) and `cafe_owner_contact_click` (Contact page); `discovery_directions_click` on gathering café links, as in v2.2.
+
+Changed
+- 繁中 contact form: the old Tally form (w5jN9x) no longer exists, so both languages now use the Airtable form.
+- Privacy policy rewritten for what the site really uses (GA4, Airtable, Google Maps, WhatsApp) and dated December 2026. Draft for JT's approval.
+- No inline styles or scripts anywhere, so the strict CSP holds. Text links have 32 px tap targets.
+
+Known before launch
+- About, Contact, Privacy and 404 copy, and Boris's one-liner, are drafts awaiting JT.
+- Launch = point Cloudflare at `production/v3` (JT, dashboard).
+
 ## 3.0.0-alpha.1 — 2026-12-11 (branch redesign/field-notes-v3, not live)
 Direction A "Field Notes" redesign, first build. Live site (production/v2.2) unchanged.
 

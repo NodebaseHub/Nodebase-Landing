@@ -31,6 +31,17 @@
   var map = document.querySelector('iframe[data-map]');
   if (map) map.addEventListener('load', function () { send('map_loaded', { event_category: 'Community Map', event_label: 'Cafe Hoppers Map' }); });
 
+  // Gathering seen on screen (Gatherings page), once each. Additive event (ADR-006).
+  var gs = document.querySelectorAll('[data-gathering]');
+  if (gs.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) { send('gathering_view', { gathering: en.target.getAttribute('data-gathering') }); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.5 });
+    Array.prototype.forEach.call(gs, function (g) { io.observe(g); });
+  }
+
   // Mobile menu
   var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
   if (btn && nav) {

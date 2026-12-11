@@ -14,7 +14,7 @@ HL = {'en': 'en', 'zh': 'zh-Hant-HK'}
 OGL = {'en': 'en_HK', 'zh': 'zh_HK'}
 
 def load(n): return json.load(open(os.path.join(ROOT, 'content', n), encoding='utf-8'))
-D, G, S = load('curators.json'), load('gatherings.json'), load('site.json')
+D, G, S, P = load('curators.json'), load('gatherings.json'), load('site.json'), load('pages.json')
 SITE, T = S['site'], S['t']
 e = lambda s: html.escape(s or '', quote=True)
 def q(s): return (s or '').strip().strip('"').strip('“”')
@@ -22,7 +22,7 @@ def q(s): return (s or '').strip().strip('"').strip('“”')
 # ---------- validation (fail loudly, never publish a broken page) ----------
 def validate():
     errs = []
-    for f, d in (('curators.json', D), ('gatherings.json', G), ('site.json', S)):
+    for f, d in (('curators.json', D), ('gatherings.json', G), ('site.json', S), ('pages.json', P)):
         if d.get('_schema_version') != 2: errs.append(f'{f}: _schema_version must be 2')
     slugs = set()
     for c in D['curators']:
@@ -43,6 +43,12 @@ def validate():
             if p.get('photo') and not os.path.exists(os.path.join(SRC_IMG, p['photo'])): errs.append(f"missing photo {p['photo']}")
             for u in [p.get('maps_url')] + [b['maps_url'] for b in (p.get('branches') or [])]:
                 if u and not u.startswith('https://'): errs.append(f"{p['slug']}: non-https link")
+    picks = {(c['slug'], p['slug']) for c in D['curators'] for p in c['picks']}
+    for g in G['gatherings']:
+        if g.get('pick') and (g['pick']['curator'], g['pick']['pick']) not in picks: errs.append(f"gathering {g['n']}: pick not found {g['pick']}")
+        if g.get('cafe') and not g['cafe']['maps_url'].startswith('https://'): errs.append(f"gathering {g['n']}: non-https link")
+    for k in P['en']:
+        if k not in P['zh']: errs.append(f'pages.json: zh missing {k}')
     if errs: sys.exit('STOP - fix content first:\n  ' + '\n  '.join(errs))
 
 # ---------- helpers ----------
@@ -184,7 +190,7 @@ def gathering_card(g, lang):
     d = date.fromisoformat(g['date'])
     ds = f"{d.day} {d.strftime('%b %Y')}" if lang == 'en' else f'{d.year}年{d.month}月{d.day}日'
     who = g['host'][lang] if g.get('host') else ', '.join(g['attendees'])
-    return f'''<li>{img}<span class="mono" style="display:block;margin-top:14px">#{g['n']} · {ds}</span><h3>{e(g['title'][lang])}</h3><p>“{e(g['story'])}”</p><p class="mono" style="margin-top:8px">{e(who)}</p></li>'''
+    return f'''<li>{img}<span class="mono gd">#{g['n']} · {ds}</span><h3>{e(g['title'][lang])}</h3><p>“{e(g['story'])}”</p><p class="mono gw">{e(who)}</p></li>'''
 
 # ---------- pages ----------
 def home(lang):
@@ -239,8 +245,8 @@ def curator_page(c, lang):
     n = c['name']
     body = f'''<div class="wrap">
 <section class="phead"><div><p class="mono">{t(lang, 'curator_no')} {c['order']:02d} · Café Hoppers HK</p><h1>{e(n)}</h1><p class="ds">“{e(c['descriptor'][lang])}”</p></div>
-<dl class="facts"><div><dt class="mono">{t(lang, 'territory')}</dt><dd style="margin:0"><b>{e(c['territory'][lang])}</b></dd></div>
-<div><dt class="mono">{t(lang, 'on_map')}</dt><dd style="margin:0"><b>{len(ps)}</b></dd></div></dl></section>
+<dl class="facts"><div><dt class="mono">{t(lang, 'territory')}</dt><dd><b>{e(c['territory'][lang])}</b></dd></div>
+<div><dt class="mono">{t(lang, 'on_map')}</dt><dd><b>{len(ps)}</b></dd></div></dl></section>
 <section class="sec" aria-labelledby="trail"><div class="sh"><h2 id="trail">{t(lang, 'trail', name=e(n))}</h2><span class="mono">{t(lang, 'newest', name=e(n))}</span></div><ol>{ents}</ol></section>
 {join_block(lang, 'curator_page', h=t(lang, 'like_h', name=e(n)), p=t(lang, 'like_p', name=n), stamp=n[0] + '.')}
 <section class="sec" aria-labelledby="more"><div class="sh"><h2 id="more">{t(lang, 'more_cur')}</h2><a class="link" href="{url(lang, 'curators/')}">{t(lang, 'all_cur', n=len(D['curators']))} →</a></div><div class="chips">{chips}</div></section>
@@ -256,7 +262,188 @@ def curator_page(c, lang):
     first = next((p for p in ps if p.get('photo')), None)
     if first:
         stem = IMG_CACHE[first['photo']][0]; og = f"{SITE['url']}/assets/img/{stem}-{IMG_CACHE[first['photo']][1][-1]}.jpg"
-    return layout(lang, f'curators/{c["slug"]}/', t(lang, 'meta_cur_t', name=n), t(lang, 'meta_cur_d', name=n, cafes=cafes), body, 'curator', current='curators', jsonld=ld, og_image=og)
+    return layout(lang, f'curators/{c["slug"]}/', t(lang, 'meta_cur_t', name=n if sum(x['name'] == n for x in D['curators']) == 1 else f"{n} ({c['territory'][lang]})"), t(lang, 'meta_cur_d', name=n, cafes=cafes), body, 'curator', current='curators', jsonld=ld, og_image=og)
+
+
+# ---------- beta pages ----------
+def pg(lang, k): return P[lang][k]
+
+def page_head(lang, k, **kw):
+    d = pg(lang, k)
+    intro = f'<p class="lede">{e(d["intro"].format(**kw))}</p>' if d.get('intro') else ''
+    return f'<section class="phero"><p class="mono">{e(d["kicker"])}</p><h1>{d["h1"]}</h1>{intro}</section>'
+
+def curators_index(lang):
+    cs = sorted(D['curators'], key=lambda c: c['order'])
+    d = pg(lang, 'curators'); n = len(cs)
+    body = (f'<div class="wrap">{page_head(lang, "curators")}'
+            f'<section class="sec" aria-label="{e(d["kicker"])}"><ul class="toc">{"".join(toc_row(c, lang) for c in cs)}</ul></section>'
+            f'{join_block(lang, "curators_index")}</div>')
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': d['meta_t'], 'inLanguage': HL[lang],
+          'hasPart': [{'@type': 'ProfilePage', 'name': c['name'], 'url': SITE['url'] + url(lang, f'curators/{c["slug"]}/')} for c in cs]}
+    return layout(lang, 'curators/', d['meta_t'], d['meta_d'].format(n=n), body, 'curators', current='curators', jsonld=ld)
+
+def district_names():
+    m = {}
+    for c, p in ALL:
+        ds = p.get('districts') or []
+        loc = p.get('location') or {}
+        if len(ds) == 1 and loc.get('zh') and loc.get('en') == ds[0]: m.setdefault(ds[0], loc['zh'])
+    for c, p in ALL:
+        for b in p.get('branches') or []:
+            m.setdefault(b['label']['en'], b['label']['zh'])
+    return m
+
+def slugify(x): return re.sub(r'[^a-z0-9]+', '-', x.lower()).strip('-')
+
+def picks_page(lang):
+    d = pg(lang, 'picks'); names = district_names(); groups = {}
+    for c, p in ALL:
+        for dist in (p.get('districts') or ['']):
+            groups.setdefault(dist, []).append((c, p))
+    order = sorted(groups, key=lambda k: (k == '', -len(groups[k]), k))
+    lab = lambda k: (names.get(k, k) if lang == 'zh' else k) if k else t(lang, 'area_tbc')
+    sid = lambda k: slugify(k) or 'tbc'
+    jump = ''.join(f'<a class="chip" href="#{sid(k)}"><span><b>{e(lab(k))}</b> · {len(groups[k])}</span></a>' for k in order)
+    secs = ''
+    for k in order:
+        cards = ''.join(pick_card(c, p, lang) for c, p in groups[k])
+        secs += (f'<section class="sec area" id="{sid(k)}" aria-labelledby="h-{sid(k)}"><div class="sh"><h2 id="h-{sid(k)}">{e(lab(k))}</h2>'
+                 f'<span class="mono">{count_label(len(groups[k]), lang)}</span></div><ul class="cards">{cards}</ul></section>')
+    full = SITE['map_embed'].replace('/embed?', '/viewer?')
+    n = len(ALL)
+    body = (f'<div class="wrap">{page_head(lang, "picks", n=n)}'
+            f'<nav class="chips jump" aria-label="{e(d["jump"])}">{jump}</nav>{secs}'
+            f'<section class="sec" aria-labelledby="map"><div class="sh"><div><h2 id="map">{d["map_h"]}</h2><p class="sub">{e(d["map_p"])}</p></div>'
+            f'<a class="link" href="{e(full)}" target="_blank" rel="noopener">{e(d["map_open"])} ↗</a></div>'
+            f'<div class="mapbox"><iframe data-map src="{e(SITE["map_embed"])}" title="{e(d["map_title"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>'
+            f'{join_block(lang, "picks_page")}</div>')
+    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['meta_t'].format(n=n), 'numberOfItems': n,
+          'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'CafeOrCoffeeShop', 'name': p['name']}} for i, (c, p) in enumerate(ALL)]}
+    return layout(lang, 'picks/', d['meta_t'].format(n=n), d['meta_d'].format(n=n), body, 'picks', current='picks', jsonld=ld)
+
+def gdate(g, lang):
+    dt = date.fromisoformat(g['date'])
+    return f"{dt.day} {dt.strftime('%b %Y')}" if lang == 'en' else f'{dt.year}年{dt.month}月{dt.day}日'
+
+def gatherings_page(lang):
+    d = pg(lang, 'gatherings'); byslug = {(c['slug'], p['slug']): (c, p) for c, p in ALL}
+    items = ''
+    for g in sorted(G['gatherings'], key=lambda g: g['date'], reverse=True):
+        show = g.get('photo') if g.get('photo_consent') else g.get('fallback_photo')
+        img = picture(show, g['photo_alt'][lang], '(max-width:760px) 100vw, 560px') if show else f'<div class="ph" aria-hidden="true">#{g["n"]}</div>'
+        who = g['host'][lang] if g.get('host') else ', '.join(g['attendees'])
+        links = ''
+        if g.get('cafe'):
+            links += (f'<a href="{e(g["cafe"]["maps_url"])}" target="_blank" rel="noopener" data-ga="discovery_directions_click" '
+                      f'data-ga-cafe-name="{e(g["cafe"]["name"])}" data-ga-section="gathering_{g["n"]}">{e(d["cafe_link"].format(cafe=g["cafe"]["name"]))} ↗</a>')
+        key = (g['pick']['curator'], g['pick']['pick']) if g.get('pick') else None
+        if key in byslug:
+            c, p = byslug[key]
+            links += (f'<a href="{url(lang, "curators/" + c["slug"] + "/")}#{p["slug"]}" data-ga="curator_profile_click" '
+                      f'data-ga-curator-name="{e(c["id"])}">{e(d["read_pick"].format(name=c["name"]))} →</a>')
+        ar = (g.get('area') or {}).get(lang, '')
+        items += (f'<li class="gx" data-gathering="{g["n"]}">{img}<div><span class="mono">#{g["n"]} · {gdate(g, lang)}{" · " + e(ar) if ar else ""}</span>'
+                  f'<h2>{e(g["title"][lang])}</h2><blockquote>“{e(g["story"])}”</blockquote><p class="mono gw">{e(who)}</p><p class="maps">{links}</p></div></li>')
+    body = (f'<div class="wrap">{page_head(lang, "gatherings")}'
+            f'<section class="sec" aria-label="{e(d["kicker"])}"><ol class="glist">{items}</ol></section>'
+            f'{join_block(lang, "gatherings_page")}</div>')
+    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Event', 'name': g['title'][lang], 'startDate': g['date'],
+         'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+         'location': {'@type': 'Place', 'name': (g.get('cafe') or {}).get('name', ''),
+                      'address': {'@type': 'PostalAddress', 'addressLocality': (g.get('area') or {}).get('en', ''), 'addressCountry': 'HK'}},
+         'organizer': {'@type': 'Organization', 'name': 'Café Hoppers HK', 'url': SITE['url']}}} for i, g in enumerate(G['gatherings'])]}
+    return layout(lang, 'gatherings/', d['meta_t'], d['meta_d'], body, 'gatherings', current='gatherings', jsonld=ld)
+
+def prose_sections(sections):
+    out = ''
+    for sec in sections:
+        body = ''
+        if sec.get('li'): body += '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in sec['li']) + '</ul>'
+        body += ''.join(f'<p>{e(x)}</p>' for x in sec.get('p', []))
+        out += f'<section><h2>{e(sec["h"])}</h2>{body}</section>'
+    return out
+
+def about_page(lang):
+    d = pg(lang, 'about')
+    steps = ''.join(f'<li><b aria-hidden="true">{i + 1}.</b><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(T[lang]['how']))
+    body = (f'<div class="wrap">{page_head(lang, "about")}'
+            f'<div class="prose">{prose_sections(d["sections"][:2])}</div>'
+            f'<section class="sec" aria-labelledby="how"><div class="sh"><h2 id="how">{t(lang, "how_h")}</h2></div><ol class="steps">{steps}</ol></section>'
+            f'<div class="prose">{prose_sections(d["sections"][2:])}<p><a class="link" href="{url(lang, "contact/")}">{t(lang, "contact")} →</a></p></div>'
+            f'{join_block(lang, "about_page")}</div>')
+    return layout(lang, 'about/', d['meta_t'], d['meta_d'], body, 'about', current='about')
+
+def contact_page(lang):
+    d = pg(lang, 'contact')
+    body = (f'<div class="wrap">{page_head(lang, "contact")}<div class="cgrid"><div class="prose">'
+            f'<p class="mono">{e(d["email_l"])}</p><p class="big"><a class="link" href="mailto:{e(SITE["email"])}">{e(SITE["email"])}</a></p>'
+            f'<section class="owners"><h2>{e(d["owners_h"])}</h2><p>{e(d["owners_p"])}</p>'
+            f'<a class="btn ghost" href="{e(d["owners_wa"])}" target="_blank" rel="noopener" data-ga="cafe_owner_contact_click">{WA}{e(d["owners_btn"])}</a></section></div>'
+            f'<section class="form" aria-labelledby="form-h"><h2 id="form-h">{e(d["form_h"])}</h2>'
+            f'<iframe src="{e(d["form"])}" title="{e(d["form_title"])}" loading="lazy"></iframe></section></div></div>')
+    return layout(lang, 'contact/', d['meta_t'], d['meta_d'], body, 'contact')
+
+def privacy_page(lang):
+    d = pg(lang, 'privacy')
+    body = (f'<div class="wrap">{page_head(lang, "privacy")}<p class="mono upd">{e(d["updated"])}</p>'
+            f'<div class="prose">{prose_sections(d["sections"])}<p><a class="link" href="mailto:{e(SITE["privacy_email"])}">{e(SITE["privacy_email"])}</a></p></div></div>')
+    return layout(lang, 'privacy/', d['meta_t'], d['meta_d'], body, 'privacy')
+
+def notfound_page():
+    blocks = ''
+    for lang in LANGS:
+        d = pg(lang, 'notfound'); tag = 'h1' if lang == 'en' else 'h2'
+        links = ''.join(f'<a class="chip" href="{url(lang, k)}"><span><b>{e(v)}</b></span></a>' for k, v in
+                        [('', d['home']), ('curators/', T[lang]['nav']['curators']), ('picks/', T[lang]['nav']['picks'])])
+        blocks += (f'<section class="phero" lang="{HL[lang]}"><p class="mono">{e(d["kicker"])}</p><{tag} class="h1">{d["h1"]}</{tag}>'
+                   f'<p class="lede">{e(d["p"])}</p><div class="chips">{links}</div></section>')
+    s = layout('en', '404.html', P['en']['notfound']['meta_t'], P['en']['notfound']['p'], f'<div class="wrap nf">{blocks}</div>', 'notfound')
+    s = s.replace('href="/zh/404.html"', 'href="/zh/"')
+    return s.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
+
+PAGES = [('curators/', curators_index), ('picks/', picks_page), ('gatherings/', gatherings_page),
+         ('about/', about_page), ('contact/', contact_page), ('privacy/', privacy_page)]
+
+# ---------- Cloudflare files ----------
+REDIRECTS = [('/index-zh.html', '/zh/'), ('/index-zh', '/zh/'),
+             ('/cafe-hoppers.html', '/curators/'), ('/cafe-hoppers', '/curators/'),
+             ('/cafe-hoppers-zh.html', '/zh/curators/'), ('/cafe-hoppers-zh', '/zh/curators/'),
+             ('/cafe-owners.html', '/contact/'), ('/cafe-owners', '/contact/'),
+             ('/cafe-owners-zh.html', '/zh/contact/'), ('/cafe-owners-zh', '/zh/contact/'),
+             ('/contact.html', '/contact/'), ('/contact-zh.html', '/zh/contact/'), ('/contact-zh', '/zh/contact/'),
+             ('/privacy.html', '/privacy/'), ('/privacy-zh.html', '/zh/privacy/'), ('/privacy-zh', '/zh/privacy/'),
+             ('/assets/images/og-share.jpg', '/assets/og-share.jpg'), ('/assets/images/favicon.png', '/assets/favicon.png')]
+
+HEADERS = """# Cloudflare headers for nodebasehub.com. Generated by tools/build_site.py: edit there, not here.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com https://airtable.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+"""
+
+def sitemap(paths):
+    today = date.today().isoformat(); rows = ''
+    for pth in paths:
+        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE["url"] + url(l, pth)}"/>' for l, h in (('en', 'en'), ('zh', 'zh-HK'), ('en', 'x-default')))
+        for lang in LANGS:
+            rows += f'<url><loc>{SITE["url"] + url(lang, pth)}</loc><lastmod>{today}</lastmod>{alt}</url>\n'
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows + '</urlset>\n')
+
 
 def write(path, s):
     fp = os.path.join(OUT, path); os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -276,6 +463,13 @@ def build():
         write(url(lang).lstrip('/') + 'index.html', home(lang)); n += 1
         for c in D['curators']:
             write(url(lang, f'curators/{c["slug"]}/').lstrip('/') + 'index.html', curator_page(c, lang)); n += 1
+        for pth, fn in PAGES:
+            write(url(lang, pth).lstrip('/') + 'index.html', fn(lang)); n += 1
+    write('404.html', notfound_page()); n += 1
+    write('_redirects', '# Old v2.2 URLs -> v3 (301 = permanent). Generated by tools/build_site.py\n' + ''.join(f'{a} {b} 301\n' for a, b in REDIRECTS))
+    write('_headers', HEADERS)
+    write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE['url'] + '/sitemap.xml\n')
+    write('sitemap.xml', sitemap([''] + [x for x, _ in PAGES] + [f'curators/{c["slug"]}/' for c in D['curators']]))
     print(f'built {n} pages, {len(IMG_CACHE)} photos -> production/v3')
 
 if __name__ == '__main__':

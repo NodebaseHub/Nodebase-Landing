@@ -25,6 +25,14 @@
       "photo_alt": {
         "en": "Runners outside The Station Café, Sheung Wan",
         "zh": "上環 The Station Café 門外的跑手"
+      },
+      "cafe": {
+        "name": "The Station Café",
+        "maps_url": "https://share.google/YodkopCWftkj2Y1mj"
+      },
+      "area": {
+        "en": "Sheung Wan",
+        "zh": "上環"
       }
     },
     {
@@ -52,6 +60,14 @@
       "photo_alt": {
         "en": "Café Hoppers at Milligram Coffee, Central",
         "zh": "Café Hoppers 在中環 Milligram Coffee"
+      },
+      "cafe": {
+        "name": "Milligram Coffee",
+        "maps_url": "https://share.google/tFmnNDIGKFke8ce0i"
+      },
+      "area": {
+        "en": "Central",
+        "zh": "中環"
       }
     },
     {
@@ -79,6 +95,14 @@
       "photo_alt": {
         "en": "Pour-over tasting at Africa Coffee & Tea",
         "zh": "Africa Coffee & Tea 手沖品鑑"
+      },
+      "cafe": {
+        "name": "Africa Coffee & Tea",
+        "maps_url": "https://share.google/y2Nffy23FapCla23R"
+      },
+      "area": {
+        "en": "Wong Chuk Hang",
+        "zh": "黃竹坑"
       }
     },
     {
@@ -107,6 +131,14 @@
       "photo_alt": {
         "en": "Orange-slice dessert at Moonary Coffee, Central",
         "zh": "中環 Moonary Coffee 的甜品"
+      },
+      "cafe": {
+        "name": "Moonary Coffee",
+        "maps_url": "https://share.google/nxvs313yrG4uEbkto"
+      },
+      "area": {
+        "en": "Central",
+        "zh": "中環"
       }
     }
   ],

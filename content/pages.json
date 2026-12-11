@@ -1,0 +1,302 @@
+{
+  "_schema_version": 2,
+  "_about": "Long-form copy for About, Contact, Privacy and 404, EN + 繁中. Drafted by Claude 2026-12-11 for JT's approval (status below). Paragraph text is plain; **bold** not supported.",
+  "_status": {
+    "about": "draft - awaiting JT",
+    "contact": "draft - awaiting JT; zh form switched from dead Tally form (w5jN9x returns 404) to the Airtable form",
+    "privacy": "draft - awaiting JT (entity name and processors to confirm)",
+    "notfound": "draft - awaiting JT"
+  },
+  "en": {
+    "curators": {
+      "meta_t": "Curators · the people behind the picks · Café Hoppers HK",
+      "meta_d": "Meet the {n} named curators behind Café Hoppers HK. Every café on the map is one of their picks, in their own words.",
+      "kicker": "The curators",
+      "h1": "The people <em>behind the picks</em>",
+      "intro": "Every café on this site is somebody’s pick. These are the people who made them. Tap a name to follow their trail."
+    },
+    "picks": {
+      "meta_t": "All {n} café picks in Hong Kong · Café Hoppers HK",
+      "meta_d": "{n} Hong Kong cafés, each picked by a named member in their own words, grouped by area, with a map.",
+      "kicker": "The picks",
+      "h1": "Every pick, <em>by area</em>",
+      "intro": "{n} cafés, each one somebody’s pick. Grouped by where they are, so you can plan a hop.",
+      "jump": "Jump to an area",
+      "map_h": "The <em>map</em>",
+      "map_p": "Every pick on one Google map. Open it full screen to get directions.",
+      "map_title": "Café Hoppers community map of Hong Kong café picks",
+      "map_open": "Open the full map"
+    },
+    "gatherings": {
+      "meta_t": "Gatherings · Café Hoppers HK",
+      "meta_d": "Café Hoppers gatherings in Hong Kong: we go and try one member’s pick together.",
+      "kicker": "Gatherings",
+      "h1": "We go and try <em>one pick together</em>",
+      "intro": "A gathering is simple: someone picks a café, and whoever is free comes along. Here is every one so far.",
+      "read_pick": "Read {name}’s pick",
+      "cafe_link": "{cafe} on Google Maps"
+    },
+    "about": {
+      "meta_t": "About Café Hoppers HK",
+      "meta_d": "Café Hoppers is a small community of coffee people in Hong Kong. Every café on the site is a named member’s pick, in their own words.",
+      "kicker": "About",
+      "h1": "A café notebook, <em>kept by people you can name</em>",
+      "sections": [
+        {
+          "h": "What this is",
+          "p": [
+            "Café Hoppers is a small group of coffee people in Hong Kong. Since our first gathering in May 2026, we have kept a running notebook of cafés worth the trip.",
+            "Every café here is somebody’s pick. They went, they liked it, and they said why in their own words. No scores, no paid placements, no scraped listings."
+          ]
+        },
+        {
+          "h": "Who runs it",
+          "p": [
+            "Café Hoppers is run by NodeBase in Hong Kong. JT started the group. The picks belong to the people who made them, and their names stay on them."
+          ]
+        },
+        {
+          "h": "Run a café?",
+          "p": [
+            "We don’t sell listings or placements. A café gets on the map when a member goes and picks it. If you would like the group to come and try your coffee, say hello on the contact page."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "meta_t": "Contact · Café Hoppers HK",
+      "meta_d": "Get in touch with Café Hoppers HK: questions, feedback, a café we should try, or a change to your pick.",
+      "kicker": "Contact",
+      "h1": "Say <em>hello</em>",
+      "intro": "Questions, feedback, a café we should try, or you would like your pick changed or taken down: write to us. JT reads every message and replies within a few days.",
+      "email_l": "Email",
+      "form_h": "Send a message",
+      "form_title": "Contact form",
+      "owners_h": "Run a café?",
+      "owners_p": "We don’t sell listings or placements. If you would like the group to come and try your coffee, message JT on WhatsApp.",
+      "owners_btn": "Message JT on WhatsApp",
+      "owners_wa": "https://wa.me/85290971973?text=Hi%2C%20I%20run%20an%20independent%20caf%C3%A9%20in%20Hong%20Kong%20%E2%80%94%20would%20love%20to%20host%20the%20Caf%C3%A9%20Hoppers%20community!",
+      "form": "https://airtable.com/embed/appHD79bt5WpMGWNr/pago8A6H2IX73CSyc/form"
+    },
+    "privacy": {
+      "meta_t": "Privacy · Café Hoppers HK",
+      "meta_d": "How Café Hoppers HK handles personal data, in plain English, under Hong Kong’s Personal Data (Privacy) Ordinance.",
+      "kicker": "Privacy",
+      "h1": "Privacy, <em>in plain English</em>",
+      "updated": "Last updated: December 2026",
+      "sections": [
+        {
+          "h": "Who we are",
+          "p": [
+            "Café Hoppers HK is run by NodeBase (Café Tech Limited, Hong Kong). We follow Hong Kong’s Personal Data (Privacy) Ordinance (PDPO)."
+          ]
+        },
+        {
+          "h": "What we collect",
+          "li": [
+            "What you send us through the contact form or by email: usually your name, email and message.",
+            "Curators’ first names and café picks, which we publish only with the curator’s agreement.",
+            "Anonymous visit statistics from Google Analytics 4: pages viewed, buttons tapped, rough location and device type. We don’t use it to identify you."
+          ],
+          "p": [
+            "We don’t collect payment details."
+          ]
+        },
+        {
+          "h": "Services we use",
+          "li": [
+            "Google Analytics 4, to understand which pages and cafés people use. It sets cookies.",
+            "Airtable, which runs our contact form.",
+            "Google Maps, for the map and directions links. Google may set its own cookies when you use them.",
+            "WhatsApp, for the community group. If you join, other members can see your name and number, and WhatsApp’s own terms apply."
+          ],
+          "p": [
+            "You can block analytics with your browser settings or Google’s opt-out add-on, and the site still works."
+          ]
+        },
+        {
+          "h": "How we use it",
+          "li": [
+            "To reply to you.",
+            "To publish curators’ picks under their names.",
+            "To see what is useful on the site and improve it."
+          ],
+          "p": [
+            "We don’t sell, rent or share your personal data with anyone for their marketing."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "Under the PDPO you can ask to see the personal data we hold about you, correct it, or have it removed. Curators can ask for their name or a pick to be changed or taken down at any time. Email privacy@nodebasehub.com and we will act on it within 40 days, usually much sooner."
+          ]
+        },
+        {
+          "h": "How long we keep it",
+          "p": [
+            "Only as long as we need it for the reasons above, unless the law requires longer."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "If we change this policy, we will update this page and the date at the top."
+          ]
+        }
+      ]
+    },
+    "notfound": {
+      "meta_t": "Page not found · Café Hoppers HK",
+      "kicker": "404",
+      "h1": "This page isn’t <em>on the map</em>",
+      "p": "The link may be old, or the page has moved. Try one of these instead.",
+      "home": "Home"
+    }
+  },
+  "zh": {
+    "curators": {
+      "meta_t": "推介人 · Café Hoppers HK",
+      "meta_d": "認識 Café Hoppers HK 的 {n} 位推介人。地圖上每間咖啡店，都是他們用自己的話寫成的推介。",
+      "kicker": "推介人",
+      "h1": "地圖背後的人",
+      "intro": "網站上每間咖啡店，都是某位成員的推介。以下就是這些推介人。點選名字，看看他們的足跡。"
+    },
+    "picks": {
+      "meta_t": "全部 {n} 個香港咖啡店精選 · Café Hoppers HK",
+      "meta_d": "{n} 間香港咖啡店，每間都由一位叫得出名字的成員推介，按地區分類，附地圖。",
+      "kicker": "精選",
+      "h1": "按地區看全部精選",
+      "intro": "{n} 間咖啡店，每間都是某人的推介。按地區排列，方便你計劃下一次探店。",
+      "jump": "跳至地區",
+      "map_h": "地圖",
+      "map_p": "所有精選都在這張 Google 地圖上。開啟全螢幕即可導航。",
+      "map_title": "Café Hoppers 香港咖啡店精選社群地圖",
+      "map_open": "開啟完整地圖"
+    },
+    "gatherings": {
+      "meta_t": "聚會 · Café Hoppers HK",
+      "meta_d": "Café Hoppers 香港聚會：一起去試某位成員推介的咖啡店。",
+      "kicker": "聚會",
+      "h1": "一起去試<em>一個推介</em>",
+      "intro": "聚會很簡單：有人揀一間咖啡店，有空的人就一起去。以下是至今每一次聚會。",
+      "read_pick": "看 {name} 的推介",
+      "cafe_link": "在 Google 地圖查看 {cafe}"
+    },
+    "about": {
+      "meta_t": "關於 Café Hoppers HK",
+      "meta_d": "Café Hoppers 是一群香港咖啡人組成的小社群。網站上每間咖啡店，都是成員親自推介，附上他們的原話。",
+      "kicker": "關於",
+      "h1": "一本由叫得出名字的人<br>寫成的咖啡筆記",
+      "sections": [
+        {
+          "h": "這是甚麼",
+          "p": [
+            "Café Hoppers 是一群香港咖啡人組成的小社群。自 2026 年 5 月第一次聚會起，我們一直記下值得專程去的咖啡店。",
+            "這裡每間咖啡店都是某人的推介：他們去過、喜歡，並用自己的話說明原因。沒有評分，沒有付費推廣，也沒有從網上抓取的資料。"
+          ]
+        },
+        {
+          "h": "誰在營運",
+          "p": [
+            "Café Hoppers 由 NodeBase（香港）營運，由 JT 創立。每個推介都屬於推介人自己，並一直附上他們的名字。"
+          ]
+        },
+        {
+          "h": "經營咖啡店？",
+          "p": [
+            "我們不出售刊登或推廣位置。咖啡店要成員親身去過並推介，才會登上地圖。如果你想邀請大家來試你的咖啡，歡迎在聯絡頁面跟我們打個招呼。"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "meta_t": "聯絡我們 · Café Hoppers HK",
+      "meta_d": "聯絡 Café Hoppers HK：問題、意見、值得一試的咖啡店，或修改你的推介。",
+      "kicker": "聯絡我們",
+      "h1": "打個<em>招呼</em>",
+      "intro": "有問題、意見、想推薦一間咖啡店，或想修改或移除你的推介，歡迎寫信給我們。JT 會親自閱讀每封訊息，並盡量於數天內回覆。",
+      "email_l": "電郵",
+      "form_h": "傳送訊息（表格為英文）",
+      "form_title": "聯絡表格",
+      "owners_h": "經營咖啡店？",
+      "owners_p": "我們不出售刊登或推廣位置。如果你想邀請大家來試你的咖啡，歡迎在 WhatsApp 聯絡 JT。",
+      "owners_btn": "在 WhatsApp 聯絡 JT",
+      "owners_wa": "https://wa.me/85290971973?text=Hi%2C%20I%20run%20an%20independent%20caf%C3%A9%20in%20Hong%20Kong%20%E2%80%94%20would%20love%20to%20host%20the%20Caf%C3%A9%20Hoppers%20community!",
+      "form": "https://airtable.com/embed/appHD79bt5WpMGWNr/pago8A6H2IX73CSyc/form"
+    },
+    "privacy": {
+      "meta_t": "私隱政策 · Café Hoppers HK",
+      "meta_d": "Café Hoppers HK 如何根據香港《個人資料（私隱）條例》處理個人資料。",
+      "kicker": "私隱政策",
+      "h1": "私隱政策",
+      "updated": "最後更新：2026 年 12 月",
+      "sections": [
+        {
+          "h": "我們是誰",
+          "p": [
+            "Café Hoppers HK 由 NodeBase（Café Tech Limited，香港）營運，並遵守香港《個人資料（私隱）條例》。"
+          ]
+        },
+        {
+          "h": "我們收集的資料",
+          "li": [
+            "你透過聯絡表格或電郵提供的資料：通常是姓名、電郵及訊息內容。",
+            "推介人的名字及咖啡店推介，只會在推介人同意下刊登。",
+            "Google Analytics 4 的匿名瀏覽統計：瀏覽的頁面、點擊的按鈕、大概位置及裝置類型。我們不會用它來識別你。"
+          ],
+          "p": [
+            "我們不會收集任何付款資料。"
+          ]
+        },
+        {
+          "h": "我們使用的服務",
+          "li": [
+            "Google Analytics 4：了解大家使用哪些頁面及咖啡店，會設定 Cookie。",
+            "Airtable：用於我們的聯絡表格。",
+            "Google 地圖：用於地圖及導航連結，使用時 Google 可能會設定其 Cookie。",
+            "WhatsApp：用於社群群組。加入後，其他成員可看到你的名字及電話號碼，並受 WhatsApp 條款約束。"
+          ],
+          "p": [
+            "你可以透過瀏覽器設定或 Google 的停用外掛程式封鎖分析功能，網站仍可正常使用。"
+          ]
+        },
+        {
+          "h": "我們如何使用資料",
+          "li": [
+            "回覆你的查詢。",
+            "以推介人的名字刊登其推介。",
+            "了解網站哪些內容有用，並加以改善。"
+          ],
+          "p": [
+            "我們不會出售、出租或向任何人提供你的個人資料作其市場推廣用途。"
+          ]
+        },
+        {
+          "h": "你的權利",
+          "p": [
+            "根據《私隱條例》，你可以要求查閱、更正或移除我們持有關於你的個人資料。推介人可隨時要求修改或移除其名字或推介。請電郵至 privacy@nodebasehub.com，我們會在 40 日內處理，通常會快得多。"
+          ]
+        },
+        {
+          "h": "資料保留",
+          "p": [
+            "我們只會在達成上述目的所需的期間內保留資料，除非法律要求更長時間。"
+          ]
+        },
+        {
+          "h": "政策更新",
+          "p": [
+            "如本政策有任何更改，我們會更新此頁面及頁首日期。"
+          ]
+        }
+      ]
+    },
+    "notfound": {
+      "meta_t": "找不到頁面 · Café Hoppers HK",
+      "kicker": "404",
+      "h1": "這一頁<em>不在地圖上</em>",
+      "p": "連結可能已過時，或頁面已經搬遷。試試以下頁面。",
+      "home": "首頁"
+    }
+  }
+}
